@@ -13,7 +13,7 @@ type Particle = {
 
 const SAMPLE_STEP = 5
 const PARTICLE_SIZE = 2.2
-const HOVER_RADIUS = 110
+const HOVER_RADIUS = 75
 const PUSH_STRENGTH = 9
 const SPRING = 0.045
 const DAMPING = 0.86
