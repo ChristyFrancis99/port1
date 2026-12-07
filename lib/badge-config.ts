@@ -19,14 +19,14 @@ export const BADGE_IDENTITY = {
 
 export const BADGE_CONFIG = {
   card: {
-    width: 1.6,
-    height: 2.536,
+    width: 1.76,
+    height: 2.79,
     /** Core extrusion depth; bevels add `bevel` on each face. */
     depth: 0.014,
     bevel: 0.006,
-    cornerRadius: 0.11,
+    cornerRadius: 0.12,
     /** Strap slot punched near the top edge (centre measured from the top). */
-    slot: { width: 0.36, height: 0.07, fromTop: 0.17 },
+    slot: { width: 0.396, height: 0.077, fromTop: 0.187 },
     mass: 1,
   },
   physics: {
