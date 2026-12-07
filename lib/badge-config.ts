@@ -7,14 +7,14 @@
  * pendulum period still *feels* like a real badge on a ~13 cm lanyard drop.
  */
 export const BADGE_IDENTITY = {
-  name: 'Alex Morgan',
+  name: 'Christy Francis',
   role: 'Creative Developer',
-  idNumber: 'AM-2026-0417',
-  location: 'Lisbon, PT',
+  idNumber: 'CF-2026-0417',
+  location: 'India',
   since: '2016',
   email: 'hello@alexmorgan.dev',
   avatar: '/images/avatar.png',
-  strapText: 'ALEX MORGAN  /  PORTFOLIO 2026  /  ',
+  strapText: 'CHRISTY FRANCIS  /  PORTFOLIO 2026  /  ',
 } as const
 
 export const BADGE_CONFIG = {
