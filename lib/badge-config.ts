@@ -10,7 +10,7 @@ export const BADGE_IDENTITY = {
   name: 'Christy Francis',
   role: 'Creative Developer',
   idNumber: 'CF-2026-0417',
-  location: 'India',
+  location: 'Lisbon, PT',
   since: '2016',
   email: 'hello@alexmorgan.dev',
   avatar: '/images/avatar.png',
