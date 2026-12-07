@@ -4,9 +4,9 @@ import { jetbrainsMono, spaceGrotesk } from '@/lib/fonts'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Alex Morgan — Creative Developer',
+  title: 'Christy Francis — Creative Developer',
   description:
-    'Portfolio of Alex Morgan, a creative developer building physically believable web experiences with WebGL, React and motion.',
+    'Portfolio of Christy Francis, a creative developer building physically believable web experiences with WebGL, React and motion.',
   generator: 'v0.app',
   icons: {
     icon: [
