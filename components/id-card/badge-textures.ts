@@ -97,7 +97,7 @@ function drawCardFront(
   ctx.fillStyle = INK
   ctx.font = `700 54px ${display}`
   ctx.textBaseline = 'alphabetic'
-  ctx.fillText('AM', pad, headerY)
+  ctx.fillText('CF', pad, headerY)
   ctx.fillStyle = ACCENT
   ctx.beginPath()
   ctx.arc(pad + 98, headerY - 6, 9, 0, Math.PI * 2)
@@ -193,7 +193,7 @@ function drawCardBack(ctx: CanvasRenderingContext2D) {
 
   ctx.fillStyle = PAPER
   ctx.font = `700 300px ${display}`
-  ctx.fillText('AM', pad - 12, 720)
+  ctx.fillText('CF', pad - 12, 720)
   ctx.fillStyle = ACCENT
   ctx.beginPath()
   ctx.arc(pad + 560, 700, 34, 0, Math.PI * 2)
