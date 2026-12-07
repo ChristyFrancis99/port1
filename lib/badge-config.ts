@@ -19,14 +19,14 @@ export const BADGE_IDENTITY = {
 
 export const BADGE_CONFIG = {
   card: {
-    width: 1.76,
-    height: 2.79,
+    width: 1.9,
+    height: 3.0,
     /** Core extrusion depth; bevels add `bevel` on each face. */
     depth: 0.014,
     bevel: 0.006,
-    cornerRadius: 0.12,
+    cornerRadius: 0.13,
     /** Strap slot punched near the top edge (centre measured from the top). */
-    slot: { width: 0.396, height: 0.077, fromTop: 0.187 },
+    slot: { width: 0.42, height: 0.082, fromTop: 0.2 },
     mass: 1,
   },
   physics: {
@@ -35,7 +35,7 @@ export const BADGE_CONFIG = {
      * Rope length per segment (the strap is anchor → 3 segment bodies → clip).
      * Rope joints only cap distance, so the fabric can go slack but never stretch.
      */
-    segmentLength: 1,
+    segmentLength: 0.8,
     segmentMass: 0.04,
     anchor: [0, 4, 0] as [number, number, number],
     cardLinearDamping: 1.1,
