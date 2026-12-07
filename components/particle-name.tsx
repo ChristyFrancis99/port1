@@ -13,7 +13,8 @@ type Particle = {
 
 const SAMPLE_STEP = 5
 const PARTICLE_SIZE = 2.2
-const HOVER_RADIUS = 75
+const DESKTOP_HOVER_RADIUS = 75
+const MOBILE_HOVER_RADIUS = 32
 const PUSH_STRENGTH = 9
 const SPRING = 0.045
 const DAMPING = 0.86
@@ -94,7 +95,8 @@ export function ParticleName({
     }
 
     function step() {
-      const radiusSq = HOVER_RADIUS * HOVER_RADIUS
+      const hoverRadius = window.innerWidth <= 768 ? MOBILE_HOVER_RADIUS : DESKTOP_HOVER_RADIUS
+      const radiusSq = hoverRadius * hoverRadius
       for (const p of particles) {
         if (pointer.active) {
           const dx = p.x - pointer.x
@@ -102,7 +104,7 @@ export function ParticleName({
           const distSq = dx * dx + dy * dy
           if (distSq < radiusSq && distSq > 0.01) {
             const dist = Math.sqrt(distSq)
-            const force = (1 - dist / HOVER_RADIUS) * PUSH_STRENGTH
+            const force = (1 - dist / hoverRadius) * PUSH_STRENGTH
             p.vx += (dx / dist) * force + (Math.random() - 0.5) * force * 0.6
             p.vy += (dy / dist) * force + (Math.random() - 0.5) * force * 0.6
           }
