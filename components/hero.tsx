@@ -51,7 +51,7 @@ export function Hero() {
 
   return (
     <section className="relative h-svh w-full overflow-hidden">
-      <ParticleName text="ALEX" reducedMotion={reducedMotion} />
+      <ParticleName text="CHRISTY" reducedMotion={reducedMotion} />
       <div
         className="absolute inset-0 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700"
         onPointerDown={() => setReleased(true)}
@@ -68,10 +68,10 @@ export function Hero() {
         <a
           href="/"
           className="pointer-events-auto font-sans text-xl font-bold tracking-tight text-foreground transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          aria-label="Alex.io home"
+          aria-label="Christy Francis home"
         >
-          Alex<span className="text-accent">.</span>
-          <span className="font-mono text-base font-medium text-muted-foreground">io</span>
+          Christy<span className="text-accent">.</span>
+          <span className="font-mono text-base font-medium text-muted-foreground">portfolio</span>
         </a>
       </header>
     </section>
