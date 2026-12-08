@@ -78,56 +78,49 @@ function drawCardFront(
   ctx: CanvasRenderingContext2D,
   _avatar: HTMLImageElement | null,
 ) {
-  const pad = 52
+  const photoX = 48
   ctx.clearRect(0, 0, TEX_W, TEX_H)
-  ctx.fillStyle = '#d8d8d8'
+  ctx.fillStyle = PAPER
   ctx.fillRect(0, 0, TEX_W, TEX_H)
 
-  // Minimal blueprint matching the supplied ID-card reference.
-  // Top lanyard slot
+  // Keep the new minimal layout while retaining the original palette and typefaces.
   const slotW = px(0.92)
   const slotH = px(0.15)
   roundRect(ctx, (TEX_W - slotW) / 2, px(0.12), slotW, slotH, slotH / 2)
   ctx.fillStyle = '#ffffff'
   ctx.fill()
 
-  // Large portrait / artwork placeholder
-  const photoX = 48
   const photoY = px(0.48)
   const photoW = TEX_W - photoX * 2
   const photoH = px(1.92)
   roundRect(ctx, photoX, photoY, photoW, photoH, 30)
-  ctx.fillStyle = '#e98f91'
+  ctx.fillStyle = '#cfced6'
   ctx.fill()
   ctx.lineWidth = 7
-  ctx.strokeStyle = '#4c9be8'
+  ctx.strokeStyle = ACCENT
   ctx.stroke()
 
-  // Availability pill overlapping the upper-right edge of the image.
   const label = 'Open to Connect'
-  ctx.font = `500 25px ${display}`
+  ctx.font = `500 25px ${mono}`
   const pillW = ctx.measureText(label).width + 52
   const pillH = 58
   const pillX = TEX_W - photoX - pillW - 34
   const pillY = photoY - pillH / 2 + 4
   roundRect(ctx, pillX, pillY, pillW, pillH, pillH / 2)
-  ctx.fillStyle = 'rgba(116, 190, 125, 0.88)'
+  ctx.fillStyle = ACCENT
   ctx.fill()
-  ctx.fillStyle = '#24352a'
+  ctx.fillStyle = PAPER
   ctx.textBaseline = 'middle'
   ctx.fillText(label, pillX + 26, pillY + pillH / 2 + 1)
   ctx.textBaseline = 'alphabetic'
 
-  // Name and role sit directly below the large image area.
   const nameY = photoY + photoH + 100
-  ctx.fillStyle = '#111111'
-  ctx.font = `500 72px Georgia, "Times New Roman", serif`
+  ctx.fillStyle = INK
+  ctx.font = `500 72px ${display}`
   ctx.fillText(BADGE_IDENTITY.name, photoX + 4, nameY, photoW - 8)
-  ctx.fillStyle = '#666666'
-  ctx.font = `400 38px Georgia, "Times New Roman", serif`
-  ctx.fillText('Developer', photoX + 4, nameY + 68)
-
-  // Keep a quiet, clean surface with no extra metadata on the front.
+  ctx.fillStyle = MUTED
+  ctx.font = `400 38px ${display}`
+  ctx.fillText(BADGE_IDENTITY.role, photoX + 4, nameY + 68)
 }
 function drawCardBack(ctx: CanvasRenderingContext2D) {
   const pad = 72
