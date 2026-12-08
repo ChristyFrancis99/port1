@@ -76,115 +76,59 @@ function drawBarcode(
 
 function drawCardFront(
   ctx: CanvasRenderingContext2D,
-  avatar: HTMLImageElement | null,
+  _avatar: HTMLImageElement | null,
 ) {
-  const pad = 72
-  ctx.fillStyle = PAPER
+  const pad = 52
+  ctx.clearRect(0, 0, TEX_W, TEX_H)
+  ctx.fillStyle = '#d8d8d8'
   ctx.fillRect(0, 0, TEX_W, TEX_H)
 
-  // Subtle laminate grain so the surface does not read as a flat colour.
-  ctx.globalAlpha = 0.035
-  for (let i = 0; i < 2200; i++) {
-    ctx.fillStyle = i % 2 ? '#000' : '#fff'
-    ctx.fillRect(Math.random() * TEX_W, Math.random() * TEX_H, 2, 2)
-  }
-  ctx.globalAlpha = 1
+  // Minimal blueprint matching the supplied ID-card reference.
+  // Top lanyard slot
+  const slotW = px(0.92)
+  const slotH = px(0.15)
+  roundRect(ctx, (TEX_W - slotW) / 2, px(0.12), slotW, slotH, slotH / 2)
+  ctx.fillStyle = '#ffffff'
+  ctx.fill()
 
-  drawSlotRing(ctx)
+  // Large portrait / artwork placeholder
+  const photoX = 48
+  const photoY = px(0.48)
+  const photoW = TEX_W - photoX * 2
+  const photoH = px(1.92)
+  roundRect(ctx, photoX, photoY, photoW, photoH, 30)
+  ctx.fillStyle = '#e98f91'
+  ctx.fill()
+  ctx.lineWidth = 7
+  ctx.strokeStyle = '#4c9be8'
+  ctx.stroke()
 
-  // Header row
-  const headerY = 330
-  ctx.fillStyle = INK
-  ctx.font = `700 54px ${display}`
+  // Availability pill overlapping the upper-right edge of the image.
+  const label = 'Open to Connect'
+  ctx.font = `500 25px ${display}`
+  const pillW = ctx.measureText(label).width + 52
+  const pillH = 58
+  const pillX = TEX_W - photoX - pillW - 34
+  const pillY = photoY - pillH / 2 + 4
+  roundRect(ctx, pillX, pillY, pillW, pillH, pillH / 2)
+  ctx.fillStyle = 'rgba(116, 190, 125, 0.88)'
+  ctx.fill()
+  ctx.fillStyle = '#24352a'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(label, pillX + 26, pillY + pillH / 2 + 1)
   ctx.textBaseline = 'alphabetic'
-  ctx.fillText('CF', pad, headerY)
-  ctx.fillStyle = ACCENT
-  ctx.beginPath()
-  ctx.arc(pad + 98, headerY - 6, 9, 0, Math.PI * 2)
-  ctx.fill()
 
-  ctx.fillStyle = MUTED
-  ctx.font = `500 26px ${mono}`
-  ctx.textAlign = 'right'
-  ctx.fillText('PORTFOLIO PASS', TEX_W - pad, headerY - 22)
-  ctx.fillText('ALL ACCESS / 2026', TEX_W - pad, headerY + 12)
-  ctx.textAlign = 'left'
+  // Name and role sit directly below the large image area.
+  const nameY = photoY + photoH + 100
+  ctx.fillStyle = '#111111'
+  ctx.font = `500 72px Georgia, "Times New Roman", serif`
+  ctx.fillText(BADGE_IDENTITY.name, photoX + 4, nameY, photoW - 8)
+  ctx.fillStyle = '#666666'
+  ctx.font = `400 38px Georgia, "Times New Roman", serif`
+  ctx.fillText('Developer', photoX + 4, nameY + 68)
 
-  ctx.fillStyle = INK
-  ctx.fillRect(pad, headerY + 44, TEX_W - pad * 2, 3)
-
-  // Photo
-  const photoY = headerY + 96
-  const photoSize = TEX_W - pad * 2
-  const photoH = photoSize * 0.82
-  ctx.save()
-  roundRect(ctx, pad, photoY, photoSize, photoH, 28)
-  ctx.clip()
-  ctx.fillStyle = '#cfced6'
-  ctx.fillRect(pad, photoY, photoSize, photoH)
-  if (avatar) {
-    const scale = Math.max(photoSize / avatar.width, photoH / avatar.height)
-    const dw = avatar.width * scale
-    const dh = avatar.height * scale
-    ctx.drawImage(
-      avatar,
-      pad + (photoSize - dw) / 2,
-      photoY + (photoH - dh) / 2 - dh * 0.04,
-      dw,
-      dh,
-    )
-  }
-  ctx.restore()
-
-  // Accent tab overlapping the photo edge
-  const tabY = photoY + photoH - 28
-  roundRect(ctx, pad + 28, tabY, 250, 56, 28)
-  ctx.fillStyle = ACCENT
-  ctx.fill()
-  ctx.fillStyle = PAPER
-  ctx.font = `500 26px ${mono}`
-  ctx.fillText('AVAILABLE', pad + 66, tabY + 37)
-
-  // Name + role
-  const nameY = tabY + 170
-  ctx.fillStyle = INK
-  ctx.font = `700 104px ${display}`
-  ctx.fillText(BADGE_IDENTITY.name, pad - 4, nameY)
-  ctx.fillStyle = MUTED
-  ctx.font = `500 44px ${display}`
-  ctx.fillText(BADGE_IDENTITY.role, pad, nameY + 66)
-
-  // Details grid
-  const gridY = nameY + 150
-  const colW = (TEX_W - pad * 2) / 3
-  const details: [string, string][] = [
-    ['ID NO.', BADGE_IDENTITY.idNumber],
-    ['BASED IN', BADGE_IDENTITY.location],
-    ['SINCE', BADGE_IDENTITY.since],
-  ]
-  ctx.fillStyle = 'rgba(20,18,24,0.14)'
-  ctx.fillRect(pad, gridY - 52, TEX_W - pad * 2, 2)
-  details.forEach(([label, value], i) => {
-    const x = pad + colW * i
-    ctx.fillStyle = MUTED
-    ctx.font = `500 22px ${mono}`
-    ctx.fillText(label, x, gridY)
-    ctx.fillStyle = INK
-    ctx.font = `500 30px ${mono}`
-    ctx.fillText(value, x, gridY + 44)
-  })
-
-  // Footer barcode
-  const barY = TEX_H - pad - 110
-  drawBarcode(ctx, pad, barY, 520, 92, BADGE_IDENTITY.idNumber)
-  ctx.fillStyle = MUTED
-  ctx.font = `500 22px ${mono}`
-  ctx.textAlign = 'right'
-  ctx.fillText(BADGE_IDENTITY.email, TEX_W - pad, barY + 40)
-  ctx.fillText('NON-TRANSFERABLE', TEX_W - pad, barY + 84)
-  ctx.textAlign = 'left'
+  // Keep a quiet, clean surface with no extra metadata on the front.
 }
-
 function drawCardBack(ctx: CanvasRenderingContext2D) {
   const pad = 72
   ctx.fillStyle = INK
