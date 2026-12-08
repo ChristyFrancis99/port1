@@ -19,7 +19,7 @@ export const BADGE_IDENTITY = {
 
 export const BADGE_CONFIG = {
   card: {
-    width: 1.9,
+    width: 2.2,
     height: 3.0,
     /** Core extrusion depth; bevels add `bevel` on each face. */
     depth: 0.014,
