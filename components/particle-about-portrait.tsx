@@ -111,28 +111,6 @@ export function ParticleAboutPortrait() {
           })
         }
       }
-      const ox = (width - iw) / 2
-      const oy = (height - ih) / 2
-      const next: Dot[] = []
-      for (let y = 0; y < ih; y += gap) {
-        for (let x = 0; x < iw; x += gap) {
-          const p = y * iw + x
-          const i = p * 4
-          const alpha = pixels.data[i + 3] / 255
-          if (alpha < 0.12 || mask[p]) continue
-          const lum = (pixels.data[i] * 0.2126 + pixels.data[i + 1] * 0.7152 + pixels.data[i + 2] * 0.0722) / 255
-          const tx = ox + x + gap / 2
-          const ty = oy + y + gap / 2
-          next.push({
-            x: tx + (reducedMotion ? 0 : (Math.random() - 0.5) * width * 0.7),
-            y: ty + (reducedMotion ? 0 : (Math.random() - 0.5) * height * 0.7),
-            tx, ty, vx: 0, vy: 0,
-            r: 0.65 + lum * 0.65,
-            shade: Math.round(125 + lum * 130),
-            phase: Math.random() * Math.PI * 2,
-          })
-        }
-      }
       dots = next
       startTime = performance.now()
     }
