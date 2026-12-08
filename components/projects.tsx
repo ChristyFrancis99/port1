@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDownLeft, ArrowLeft, ArrowUpRight, FileText, FolderClosed, FolderOpen, Github, Layers3, X } from "lucide-react";
+import { ArrowDownLeft, ArrowLeft, ArrowUpRight, FileText, FolderClosed, FolderOpen, Code2, Layers3, X } from "lucide-react";
 
 const projects = [
   {
@@ -109,7 +109,7 @@ export function Projects() {
                 <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">{activeProject.description}</p>
                 {activeProject.href ? (
                   <a href={activeProject.href} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-3 text-sm font-medium text-background transition hover:opacity-85">
-                    <Github size={16} /> Open repository <ArrowUpRight size={15} />
+                    <Code2 size={16} /> Open repository <ArrowUpRight size={15} />
                   </a>
                 ) : (
                   <span className="mt-8 inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-3 text-sm text-muted-foreground">
