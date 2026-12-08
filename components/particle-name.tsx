@@ -18,8 +18,8 @@ const MOBILE_HOVER_RADIUS = 32
 const PUSH_STRENGTH = 9
 const SPRING = 0.045
 const DAMPING = 0.86
-const REST_ALPHA = 0.16
-const ACTIVE_ALPHA = 0.9
+const REST_ALPHA = 0.3
+const ACTIVE_ALPHA = 1
 
 export function ParticleName({
   text,
@@ -158,7 +158,7 @@ export function ParticleName({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full text-foreground"
+      className="pointer-events-none absolute inset-0 h-full w-full text-white"
     />
   )
 }
