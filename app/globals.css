@@ -98,9 +98,10 @@
 .diagonal-marquee {
   position: relative;
   z-index: 20;
-  height: clamp(112px, 14vw, 172px);
+  height: clamp(132px, 14vw, 172px);
   width: 100%;
-  overflow: hidden;
+  /* Let the rotated strips extend beyond this section instead of cropping their corners. */
+  overflow: visible;
   isolation: isolate;
   background: var(--background);
 }
@@ -163,7 +164,7 @@
 
 @media (max-width: 640px) {
   .diagonal-marquee {
-    height: 112px;
+    height: 124px;
   }
 
   .diagonal-strip {
