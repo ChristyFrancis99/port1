@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ParticleAboutPortrait } from "./particle-about-portrait";
 
 const highlights = [
   {
@@ -51,16 +51,7 @@ export function About() {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">
-          <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-white/10 bg-[#d9d3c9] sm:min-h-[560px] lg:min-h-[720px]">
-            <Image
-              src="/images/aboutme.png"
-              alt="Christy Francis's 3D avatar"
-              fill
-              priority={false}
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-contain object-center"
-            />
-          </div>
+          <ParticleAboutPortrait />
 
           <div className="grid gap-5">
             <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 sm:p-8 md:p-10">
