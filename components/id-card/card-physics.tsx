@@ -60,23 +60,23 @@ export function CardPhysics({ running, reducedMotion }: CardPhysicsProps) {
     [],
   )
 
-  // Entrance pose: the whole rig is lifted to one side and released into gravity.
+  // Keep the lanyard segments close to the fixed anchor at startup. Only the
+  // card is lifted for the entrance drop; offsetting every segment as well
+  // over-stretches all three rope constraints against the immovable anchor.
   const spawn = useMemo(() => {
     const angle = reducedMotion ? 0 : physics.entranceAngle
     const [ax, ay, az] = physics.anchor
     const dir = new THREE.Vector3(Math.sin(angle), -Math.cos(angle), 0)
-    // Start the badge rig above its resting position so it visibly drops into view.
-    // Keep reduced-motion users on the stable resting pose.
     const dropOffset = reducedMotion ? 0 : 2.5
-    const at = (distance: number) =>
-      [ax + dir.x * distance, ay + dir.y * distance + dropOffset, az] as [
+    const at = (distance: number, lift = 0) =>
+      [ax + dir.x * distance, ay + dir.y * distance + lift, az] as [
         number,
         number,
         number,
       ]
     return {
       segments: [at(L), at(L * 2), at(L * 3)],
-      card: at(L * 3 + ATTACH_Y),
+      card: at(L * 3 + ATTACH_Y, dropOffset),
       cardRotation: [0, reducedMotion ? 0 : -0.55, angle] as [
         number,
         number,
