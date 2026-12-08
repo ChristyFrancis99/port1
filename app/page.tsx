@@ -1,5 +1,6 @@
 import { Hero } from '@/components/hero'
 import { About } from '@/components/about'
+import { DiagonalMarquee } from '@/components/diagonal-marquee'
 import { Projects } from '@/components/projects'
 import {
   Achievements,
@@ -14,6 +15,7 @@ export default function Page() {
     <>
       <main id="top" className="overflow-x-hidden">
         <Hero />
+        <DiagonalMarquee />
         <About />
         <Projects />
         <Skills />
