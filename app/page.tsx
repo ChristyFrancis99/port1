@@ -4,6 +4,8 @@ import { Projects } from '@/components/projects'
 import {
   Achievements,
   Contact,
+  FAQ,
+  Footer,
   CurrentlyBuilding,
   Journey,
   Skills,
@@ -22,6 +24,8 @@ export default function Page() {
       <CurrentlyBuilding />
       <TerminalSection />
       <Contact />
+      <FAQ />
+      <Footer />
     </main>
   )
 }
