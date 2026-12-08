@@ -59,17 +59,60 @@ export function ParticleAboutPortrait() {
         return
       }
 
+      // Detect and remove the connected background so the portrait doesn't become a rectangle of dots.
+      const total = iw * ih
+      const mask = new Uint8Array(total)
+      const queue = new Uint32Array(total)
+      const border = (p: number) => {
+        const x = p % iw
+        const y = Math.floor(p / iw)
+        return x === 0 || y === 0 || x === iw - 1 || y === ih - 1
+      }
+      let br = 0, bg = 0, bb = 0, samples = 0
+      for (let p = 0; p < total; p++) {
+        if (!border(p)) continue
+        const i = p * 4
+        br += pixels.data[i]; bg += pixels.data[i + 1]; bb += pixels.data[i + 2]; samples++
+      }
+      br /= Math.max(1, samples); bg /= Math.max(1, samples); bb /= Math.max(1, samples)
+      const distance = (p: number, r: number, g: number, b: number) => {
+        const i = p * 4
+        const dr = pixels.data[i] - r, dg = pixels.data[i + 1] - g, db = pixels.data[i + 2] - b
+        return Math.sqrt(dr * dr + dg * dg + db * db)
+      }
+      let head = 0, tail = 0
+      const seed = (p: number) => {
+        if (mask[p] || pixels.data[p * 4 + 3] < 100) return
+        if (distance(p, br, bg, bb) > 125) return
+        mask[p] = 1; queue[tail++] = p
+      }
+      for (let x = 0; x < iw; x++) { seed(x); seed((ih - 1) * iw + x) }
+      for (let y = 0; y < ih; y++) { seed(y * iw); seed(y * iw + iw - 1) }
+      while (head < tail) {
+        const p = queue[head++]
+        const x = p % iw
+        const i = p * 4
+        const neighbors = [x > 0 ? p - 1 : -1, x < iw - 1 ? p + 1 : -1, p >= iw ? p - iw : -1, p < total - iw ? p + iw : -1]
+        for (const q of neighbors) {
+          if (q < 0 || mask[q] || pixels.data[q * 4 + 3] < 100) continue
+          const qi = q * 4
+          const dr = pixels.data[qi] - pixels.data[i], dg = pixels.data[qi + 1] - pixels.data[i + 1], db = pixels.data[qi + 2] - pixels.data[i + 2]
+          if (Math.sqrt(dr * dr + dg * dg + db * db) > 58 || distance(q, br, bg, bb) > 150) continue
+          mask[q] = 1; queue[tail++] = q
+        }
+      }
+
       const gap = width < 640 ? 5 : 4
       const ox = (width - iw) / 2
       const oy = (height - ih) / 2
       const next: Dot[] = []
       for (let y = 0; y < ih; y += gap) {
         for (let x = 0; x < iw; x += gap) {
-          const i = (y * iw + x) * 4
+          const p = y * iw + x
+          const i = p * 4
           const alpha = pixels.data[i + 3] / 255
-          if (alpha < 0.12) continue
+          if (alpha < 0.12 || mask[p]) continue
           const lum = (pixels.data[i] * 0.2126 + pixels.data[i + 1] * 0.7152 + pixels.data[i + 2] * 0.0722) / 255
-          if (alpha < 0.5 && lum > 0.82) continue
           const tx = ox + x + gap / 2
           const ty = oy + y + gap / 2
           next.push({
