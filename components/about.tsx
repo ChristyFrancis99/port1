@@ -33,7 +33,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative border-t border-white/10 bg-background px-5 py-20 sm:px-8 md:px-12 md:py-28"
+      className="relative bg-background px-5 py-20 sm:px-8 md:px-12 md:py-28"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex items-end justify-between gap-4 md:mb-14">
