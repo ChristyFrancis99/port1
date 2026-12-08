@@ -53,7 +53,7 @@ export function About() {
         <div className="grid gap-5 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">
           <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-white/10 bg-[#d9d3c9] sm:min-h-[560px] lg:min-h-[720px]">
             <Image
-              src="/images/aboutme.png"
+              src="/images/christy-avatar.webp"
               alt="Christy Francis's 3D avatar"
               fill
               priority={false}
