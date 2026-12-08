@@ -59,50 +59,59 @@ export function ParticleAboutPortrait() {
         return
       }
 
-      // Detect and remove the connected background so the portrait doesn't become a rectangle of dots.
-      const total = iw * ih
-      const mask = new Uint8Array(total)
-      const queue = new Uint32Array(total)
-      const border = (p: number) => {
-        const x = p % iw
-        const y = Math.floor(p / iw)
-        return x === 0 || y === 0 || x === iw - 1 || y === ih - 1
-      }
+      // Estimate the background color from the image edges. Remove only pixels
+      // close to that color; flood-fill removal incorrectly eats dark clothing
+      // and other details connected to the outer background.
       let br = 0, bg = 0, bb = 0, samples = 0
-      for (let p = 0; p < total; p++) {
-        if (!border(p)) continue
-        const i = p * 4
-        br += pixels.data[i]; bg += pixels.data[i + 1]; bb += pixels.data[i + 2]; samples++
+      const borderSample = (x: number, y: number) => {
+        const i = (y * iw + x) * 4
+        if (pixels.data[i + 3] < 10) return
+        br += pixels.data[i]
+        bg += pixels.data[i + 1]
+        bb += pixels.data[i + 2]
+        samples++
       }
-      br /= Math.max(1, samples); bg /= Math.max(1, samples); bb /= Math.max(1, samples)
-      const distance = (p: number, r: number, g: number, b: number) => {
-        const i = p * 4
-        const dr = pixels.data[i] - r, dg = pixels.data[i + 1] - g, db = pixels.data[i + 2] - b
-        return Math.sqrt(dr * dr + dg * dg + db * db)
+      for (let x = 0; x < iw; x += Math.max(1, Math.floor(iw / 80))) {
+        borderSample(x, 0)
+        borderSample(x, ih - 1)
       }
-      let head = 0, tail = 0
-      const seed = (p: number) => {
-        if (mask[p] || pixels.data[p * 4 + 3] < 100) return
-        if (distance(p, br, bg, bb) > 125) return
-        mask[p] = 1; queue[tail++] = p
+      for (let y = 0; y < ih; y += Math.max(1, Math.floor(ih / 80))) {
+        borderSample(0, y)
+        borderSample(iw - 1, y)
       }
-      for (let x = 0; x < iw; x++) { seed(x); seed((ih - 1) * iw + x) }
-      for (let y = 0; y < ih; y++) { seed(y * iw); seed(y * iw + iw - 1) }
-      while (head < tail) {
-        const p = queue[head++]
-        const x = p % iw
-        const i = p * 4
-        const neighbors = [x > 0 ? p - 1 : -1, x < iw - 1 ? p + 1 : -1, p >= iw ? p - iw : -1, p < total - iw ? p + iw : -1]
-        for (const q of neighbors) {
-          if (q < 0 || mask[q] || pixels.data[q * 4 + 3] < 100) continue
-          const qi = q * 4
-          const dr = pixels.data[qi] - pixels.data[i], dg = pixels.data[qi + 1] - pixels.data[i + 1], db = pixels.data[qi + 2] - pixels.data[i + 2]
-          if (Math.sqrt(dr * dr + dg * dg + db * db) > 58 || distance(q, br, bg, bb) > 150) continue
-          mask[q] = 1; queue[tail++] = q
+      br /= Math.max(1, samples)
+      bg /= Math.max(1, samples)
+      bb /= Math.max(1, samples)
+
+      const gap = width < 640 ? 3 : 2
+      const ox = (width - iw) / 2
+      const oy = (height - ih) / 2
+      const next: Dot[] = []
+      for (let y = 0; y < ih; y += gap) {
+        for (let x = 0; x < iw; x += gap) {
+          const i = (y * iw + x) * 4
+          const alpha = pixels.data[i + 3] / 255
+          if (alpha < 0.12) continue
+          const red = pixels.data[i]
+          const green = pixels.data[i + 1]
+          const blue = pixels.data[i + 2]
+          const bgDistance = Math.sqrt((red - br) ** 2 + (green - bg) ** 2 + (blue - bb) ** 2)
+          // Keep fine dark fabric/hair detail while dropping flat background pixels.
+          if (bgDistance < 34) continue
+          const lum = (red * 0.2126 + green * 0.7152 + blue * 0.0722) / 255
+          const contrast = Math.min(1, bgDistance / 150)
+          const tx = ox + x + gap / 2
+          const ty = oy + y + gap / 2
+          next.push({
+            x: tx + (reducedMotion ? 0 : (Math.random() - 0.5) * width * 0.7),
+            y: ty + (reducedMotion ? 0 : (Math.random() - 0.5) * height * 0.7),
+            tx, ty, vx: 0, vy: 0,
+            r: 0.35 + lum * 0.48,
+            shade: Math.round(72 + lum * 183),
+            phase: Math.random() * Math.PI * 2,
+          })
         }
       }
-
-      const gap = width < 640 ? 5 : 4
       const ox = (width - iw) / 2
       const oy = (height - ih) / 2
       const next: Dot[] = []
