@@ -92,3 +92,93 @@
     @apply bg-background text-foreground;
   }
 }
+
+
+/* Intersecting ticker strips between the hero and About sections */
+.diagonal-marquee {
+  position: relative;
+  z-index: 20;
+  height: clamp(112px, 14vw, 172px);
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--background);
+}
+
+.diagonal-strip {
+  position: absolute;
+  left: -8%;
+  width: 116%;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #111114;
+  background: #fff;
+  border: 1px solid #111114;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 22%);
+}
+
+.diagonal-strip--one {
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%) rotate(6deg);
+}
+
+.diagonal-strip--two {
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%) rotate(-6deg);
+}
+
+.diagonal-strip__track {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+  align-items: center;
+  animation: diagonal-strip-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.diagonal-strip--two .diagonal-strip__track {
+  animation-direction: reverse;
+  animation-duration: 32s;
+}
+
+.diagonal-strip__phrase {
+  flex: 0 0 auto;
+  min-width: 220px;
+  padding: 0 26px;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
+@keyframes diagonal-strip-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 640px) {
+  .diagonal-marquee {
+    height: 112px;
+  }
+
+  .diagonal-strip {
+    height: 30px;
+  }
+
+  .diagonal-strip__phrase {
+    min-width: 180px;
+    padding-inline: 18px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagonal-strip__track {
+    animation: none;
+  }
+}
