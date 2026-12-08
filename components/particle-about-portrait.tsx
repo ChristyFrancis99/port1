@@ -99,7 +99,6 @@ export function ParticleAboutPortrait() {
           // Keep fine dark fabric/hair detail while dropping flat background pixels.
           if (bgDistance < 34) continue
           const lum = (red * 0.2126 + green * 0.7152 + blue * 0.0722) / 255
-          const contrast = Math.min(1, bgDistance / 150)
           const tx = ox + x + gap / 2
           const ty = oy + y + gap / 2
           next.push({
