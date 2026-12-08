@@ -33,7 +33,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative bg-background px-5 py-20 sm:px-8 md:px-12 md:py-28"
+      className="relative overflow-x-clip bg-background px-5 py-20 sm:px-8 md:px-12 md:py-28"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex items-end justify-between gap-4 md:mb-14">
@@ -53,7 +53,7 @@ export function About() {
         <div className="grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
           <ParticleAboutPortrait />
 
-          <div className="grid gap-10">
+          <div className="relative z-10 grid gap-10">
             <div className="py-2 sm:py-4">
               <p className="mb-4 font-mono text-xs uppercase tracking-[0.22em] text-accent">
                 Who I am

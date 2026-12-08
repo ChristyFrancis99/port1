@@ -1,192 +1,156 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { ParticleEngine } from '@/lib/particles/particle-engine'
 
-type Dot = {
-  x: number
-  y: number
-  tx: number
-  ty: number
-  vx: number
-  vy: number
-  r: number
-  shade: number
-  phase: number
+const PORTRAIT_SRC = '/images/mascot-cutout.png'
+const HINT_RESERVE_PX = 24
+
+function getErrorMessage(error: unknown) {
+  return error instanceof Error ? error.message : 'Something went wrong while processing the portrait.'
 }
 
 export function ParticleAboutPortrait() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
-    const frame = frameRef.current
-    const ctx = canvas?.getContext('2d')
-    if (!canvas || !frame || !ctx) return
+    const frameEl = frameRef.current
+    if (!canvas || !frameEl) return
 
-    let raf = 0
-    let dots: Dot[] = []
-    let width = 0
-    let height = 0
-    let dpr = 1
-    let alive = true
-    let imageReady = false
-    let startTime = performance.now()
-    let pointerX = -1000
-    let pointerY = -1000
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const image = new Image()
-    image.src = '/images/aboutme.png'
+    let cancelled = false
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-    const build = () => {
-      if (!alive || !imageReady || !width || !height) return
-      const sample = document.createElement('canvas')
-      const sampleCtx = sample.getContext('2d', { willReadFrequently: true })
-      if (!sampleCtx) return
+    let engine: ParticleEngine
+    try {
+      engine = new ParticleEngine(canvas, {
+        reducedMotion: reducedMotionQuery.matches,
+        interactionTarget: frameEl,
+        deferAssembly: true,
+      })
+    } catch (err) {
+      setError(getErrorMessage(err))
+      return
+    }
 
-      const scale = Math.min((width * 0.94) / image.naturalWidth, (height * 0.94) / image.naturalHeight)
-      const iw = Math.max(1, Math.round(image.naturalWidth * scale))
-      const ih = Math.max(1, Math.round(image.naturalHeight * scale))
-      sample.width = iw
-      sample.height = ih
-      sampleCtx.clearRect(0, 0, iw, ih)
-      sampleCtx.drawImage(image, 0, 0, iw, ih)
+    const onReducedMotionChange = (event: MediaQueryListEvent) => {
+      engine.setReducedMotion(event.matches)
+    }
+    reducedMotionQuery.addEventListener('change', onReducedMotionChange)
 
-      let pixels: ImageData
+    const measure = () => {
+      if (cancelled) return
+      const canvasRect = canvas.getBoundingClientRect()
+      const frameRect = frameEl.getBoundingClientRect()
       try {
-        pixels = sampleCtx.getImageData(0, 0, iw, ih)
-      } catch {
-        return
+        engine.resize()
+        engine.setFrame({
+          x: frameRect.left - canvasRect.left,
+          y: frameRect.top - canvasRect.top,
+          width: frameRect.width,
+          height: Math.max(0, frameRect.height - HINT_RESERVE_PX),
+        })
+      } catch (err) {
+        setError(getErrorMessage(err))
       }
-
-      // Use luminance rather than deleting pixels by similarity to the edge color.
-      // Edge-color removal also deletes dark clothes/hair when they touch a dark background.
-      const gap = width < 640 ? 3 : 2
-      const ox = (width - iw) / 2
-      const oy = (height - ih) / 2
-      const next: Dot[] = []
-      for (let y = 0; y < ih; y += gap) {
-        for (let x = 0; x < iw; x += gap) {
-          const i = (y * iw + x) * 4
-          const sourceAlpha = pixels.data[i + 3] / 255
-          if (sourceAlpha < 0.12) continue
-
-          const red = pixels.data[i]
-          const green = pixels.data[i + 1]
-          const blue = pixels.data[i + 2]
-          const lum = (red * 0.2126 + green * 0.7152 + blue * 0.0722) / 255
-
-          // Alpha is the silhouette mask. Do not discard dark opaque pixels:
-          // those are the black shirt and trousers that were disappearing before.
-          const tx = ox + x + gap / 2
-          const ty = oy + y + gap / 2
-          next.push({
-            x: tx + (reducedMotion ? 0 : (Math.random() - 0.5) * width * 0.7),
-            y: ty + (reducedMotion ? 0 : (Math.random() - 0.5) * height * 0.7),
-            tx, ty, vx: 0, vy: 0,
-            r: 0.42 + Math.pow(lum, 0.7) * 0.42,
-            // Lift shadow detail enough to show dark clothing against the charcoal canvas.
-            shade: Math.round(78 + Math.pow(lum, 0.78) * 177),
-            phase: Math.random() * Math.PI * 2,
-          })
-        }
-      }
-      dots = next
-      startTime = performance.now()
     }
 
-    const resize = () => {
-      const rect = frame.getBoundingClientRect()
-      width = rect.width
-      height = rect.height
-      dpr = Math.min(window.devicePixelRatio || 1, 1.75)
-      canvas.width = Math.round(width * dpr)
-      canvas.height = Math.round(height * dpr)
-      canvas.style.width = '100%'
-      canvas.style.height = '100%'
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      build()
+    let resizeTimer = 0
+    const resizeObserver = new ResizeObserver(() => {
+      window.clearTimeout(resizeTimer)
+      resizeTimer = window.setTimeout(measure, 120)
+    })
+    resizeObserver.observe(frameEl)
+    measure()
+
+    let activeObserver: IntersectionObserver | null = null
+    let revealObserver: IntersectionObserver | null = null
+    if (typeof IntersectionObserver !== 'undefined') {
+      activeObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0]
+          if (!entry) return
+          engine.setActive(entry.isIntersecting)
+        },
+        {
+          rootMargin: '240px 0px',
+          threshold: 0,
+        },
+      )
+      activeObserver.observe(frameEl)
+
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0]
+          if (!entry?.isIntersecting) return
+          engine.reveal()
+          revealObserver?.disconnect()
+          revealObserver = null
+        },
+        {
+          threshold: 0.1,
+        },
+      )
+      revealObserver.observe(frameEl)
+    } else {
+      engine.setActive(true)
+      engine.reveal()
     }
 
-    const onPointerMove = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect()
-      pointerX = event.clientX - rect.left
-      pointerY = event.clientY - rect.top
-    }
-    const onPointerLeave = () => {
-      pointerX = -1000
-      pointerY = -1000
-    }
-
+    const image = new Image()
+    image.decoding = 'async'
     image.onload = () => {
-      imageReady = true
-      resize()
+      if (cancelled) return
+      try {
+        engine.setImage(image)
+        setError(null)
+      } catch (err) {
+        setError(getErrorMessage(err))
+      }
     }
     image.onerror = () => {
-      imageReady = false
-    }
-
-    const observer = new ResizeObserver(resize)
-    observer.observe(frame)
-    window.addEventListener('pointermove', onPointerMove, { passive: true })
-    frame.addEventListener('pointerleave', onPointerLeave)
-    resize()
-
-    const tick = (now: number) => {
-      if (!alive) return
-      ctx.clearRect(0, 0, width, height)
-      const assembly = reducedMotion ? 1 : Math.min(1, (now - startTime) / 1200)
-      const ease = 1 - Math.pow(1 - assembly, 3)
-
-      for (const dot of dots) {
-        const dx = dot.tx - dot.x
-        const dy = dot.ty - dot.y
-        dot.vx += dx * (reducedMotion ? 0.18 : 0.045)
-        dot.vy += dy * (reducedMotion ? 0.18 : 0.045)
-
-        const mx = dot.x - pointerX
-        const my = dot.y - pointerY
-        const distance = Math.sqrt(mx * mx + my * my)
-        if (!reducedMotion && distance < 78 && distance > 0.01) {
-          const force = (1 - distance / 78) * 1.8
-          dot.vx += (mx / distance) * force
-          dot.vy += (my / distance) * force
-        }
-
-        dot.vx *= 0.82
-        dot.vy *= 0.82
-        dot.x += dot.vx
-        dot.y += dot.vy
-
-        const settle = ease
-        const wobble = reducedMotion ? 0 : Math.sin(now * 0.001 + dot.phase) * 0.22
-        const alpha = Math.min(1, 0.35 + settle * 0.65)
-        ctx.fillStyle = `rgba(${dot.shade}, ${dot.shade}, ${Math.min(255, dot.shade + 4)}, ${alpha})`
-        ctx.beginPath()
-        ctx.arc(dot.x, dot.y + wobble, dot.r, 0, Math.PI * 2)
-        ctx.fill()
+      if (!cancelled) {
+        setError('Unable to load the particle portrait image.')
       }
-      raf = requestAnimationFrame(tick)
     }
-
-    raf = requestAnimationFrame(tick)
+    image.src = PORTRAIT_SRC
 
     return () => {
-      alive = false
-      cancelAnimationFrame(raf)
-      observer.disconnect()
-      window.removeEventListener('pointermove', onPointerMove)
-      frame.removeEventListener('pointerleave', onPointerLeave)
+      cancelled = true
+      window.clearTimeout(resizeTimer)
+      resizeObserver.disconnect()
+      activeObserver?.disconnect()
+      revealObserver?.disconnect()
+      reducedMotionQuery.removeEventListener('change', onReducedMotionChange)
       image.onload = null
       image.onerror = null
+      engine.destroy()
     }
   }, [])
 
   return (
-    <div ref={frameRef} className="relative min-h-[420px] overflow-hidden bg-transparent sm:min-h-[560px] lg:min-h-[720px]">
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-label="Interactive particle portrait of Christy Francis" role="img" />
-      <p className="pointer-events-none absolute bottom-4 left-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
-        Move your cursor through the portrait
+    <div
+      ref={frameRef}
+      className="relative min-h-[460px] w-full cursor-crosshair select-none sm:min-h-[580px] lg:min-h-[720px]"
+      role="img"
+      aria-label="Interactive particle portrait of Christy Francis"
+    >
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-12 z-0 h-[calc(100%+6rem)] w-[calc(100%+6rem)] sm:-inset-16 sm:h-[calc(100%+8rem)] sm:w-[calc(100%+8rem)]"
+      />
+      {error ? (
+        <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
+          <p role="alert" className="max-w-xs font-mono text-xs text-muted-foreground">
+            {error}
+          </p>
+        </div>
+      ) : null}
+      <p className="pointer-events-none absolute inset-x-0 bottom-0 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 lg:left-2 lg:text-left">
+        Move cursor to disturb · Click to scatter
       </p>
     </div>
   )
