@@ -76,18 +76,17 @@ export function ParticleAboutPortrait() {
           const blue = pixels.data[i + 2]
           const lum = (red * 0.2126 + green * 0.7152 + blue * 0.0722) / 255
 
-          // Very dark background pixels stay invisible on the dark canvas,
-          // while highlights and texture in hair, face, sleeves, and trousers remain.
-          if (lum < 0.035) continue
-
+          // Alpha is the silhouette mask. Do not discard dark opaque pixels:
+          // those are the black shirt and trousers that were disappearing before.
           const tx = ox + x + gap / 2
           const ty = oy + y + gap / 2
           next.push({
             x: tx + (reducedMotion ? 0 : (Math.random() - 0.5) * width * 0.7),
             y: ty + (reducedMotion ? 0 : (Math.random() - 0.5) * height * 0.7),
             tx, ty, vx: 0, vy: 0,
-            r: 0.35 + Math.pow(lum, 0.7) * 0.55,
-            shade: Math.round(58 + Math.pow(lum, 0.78) * 197),
+            r: 0.42 + Math.pow(lum, 0.7) * 0.42,
+            // Lift shadow detail enough to show dark clothing against the charcoal canvas.
+            shade: Math.round(78 + Math.pow(lum, 0.78) * 177),
             phase: Math.random() * Math.PI * 2,
           })
         }
