@@ -23,7 +23,7 @@ export function About() {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">
-          <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-white/10 bg-[#d9d3c9] sm:min-h-[560px] lg:min-h-full">
+          <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-white/10 bg-[#d9d3c9] sm:min-h-[560px] lg:min-h-[720px]">
             <Image
               src="/images/avatar.png"
               alt="Christy Francis's 3D avatar"
@@ -32,11 +32,6 @@ export function About() {
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-contain object-center"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent p-6 pt-24 sm:p-8 sm:pt-28">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-white/70">The person behind the pixels</p>
-              <p className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Christy Francis</p>
-              <p className="mt-1 text-sm text-white/75">Creative Developer</p>
-            </div>
           </div>
 
           <div className="grid gap-5">
