@@ -6,10 +6,8 @@ import {
   Contact,
   FAQ,
   Footer,
-  CurrentlyBuilding,
   Journey,
   Skills,
-  TerminalSection,
 } from '@/components/portfolio-sections'
 
 export default function Page() {
@@ -22,8 +20,6 @@ export default function Page() {
         <Skills />
         <Journey />
         <Achievements />
-        <CurrentlyBuilding />
-        <TerminalSection />
         <Contact />
         <FAQ />
       </main>
