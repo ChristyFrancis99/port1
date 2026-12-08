@@ -183,7 +183,7 @@ export function ParticleAboutPortrait() {
   }, [])
 
   return (
-    <div ref={frameRef} className="relative min-h-[420px] overflow-hidden rounded-2xl border border-white/10 bg-[#171619] sm:min-h-[560px] lg:min-h-[720px]">
+    <div ref={frameRef} className="relative min-h-[420px] overflow-hidden bg-transparent sm:min-h-[560px] lg:min-h-[720px]">
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-label="Interactive particle portrait of Christy Francis" role="img" />
       <p className="pointer-events-none absolute bottom-4 left-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
         Move your cursor through the portrait
