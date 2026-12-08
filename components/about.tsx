@@ -50,11 +50,11 @@ export function About() {
           </span>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
           <ParticleAboutPortrait />
 
-          <div className="grid gap-5">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 sm:p-8 md:p-10">
+          <div className="grid gap-10">
+            <div className="py-2 sm:py-4">
               <p className="mb-4 font-mono text-xs uppercase tracking-[0.22em] text-accent">
                 Who I am
               </p>
@@ -70,11 +70,11 @@ export function About() {
               </p>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-7 sm:grid-cols-3">
               {highlights.map((item) => (
                 <article
                   key={item.number}
-                  className="group rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition-colors duration-300 hover:border-accent/50 hover:bg-white/[0.045] sm:p-5"
+                  className="group py-2 transition-transform duration-300 hover:-translate-y-1 sm:py-3"
                 >
                   <span className="font-mono text-xs tracking-widest text-accent">
                     {item.number}
@@ -89,7 +89,7 @@ export function About() {
               ))}
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-6 sm:p-8">
+            <div className="py-2 sm:py-4">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
@@ -103,7 +103,7 @@ export function About() {
                   {tools.map((tool) => (
                     <span
                       key={tool}
-                      className="rounded-full border border-white/10 px-3 py-2 font-mono text-xs text-foreground/85 transition-colors hover:border-accent/60 hover:text-white"
+                      className="border-b border-white/20 px-1 py-2 font-mono text-xs text-foreground/85 transition-colors hover:border-accent hover:text-white"
                     >
                       {tool}
                     </span>
