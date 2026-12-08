@@ -16,7 +16,65 @@ export function Journey() {
  return <section id="journey" className="border-t border-white/10 bg-[#17171c] px-5 py-20 sm:px-8 md:px-12 md:py-28"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="The path so far" title="My Journey" number="04" description="Education, internships, research, and experiences that have shaped the way you build."/><div className="relative ml-2 space-y-4 border-l border-white/10 pl-6 sm:ml-4 sm:pl-10">{["Education","Experience / Internship","Research / Community"].map((label,i)=><article key={label} className="relative rounded-2xl border border-white/10 bg-white/[0.025] p-5 sm:p-7"><span className="absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-background bg-accent sm:-left-[45px]"/><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">0{i+1} / {label}</p><h3 className="mt-2 text-xl font-medium text-foreground">{label}</h3></div><span className="rounded-full border border-white/10 px-3 py-1.5 font-mono text-[10px] text-muted-foreground">Add dates</span></div><div className="mt-5"><EmptySlot label="Add details here"/></div></article>)}</div></div></section>;
 }
 export function Achievements() {
- return <section id="achievements" className="border-t border-white/10 bg-background px-5 py-20 sm:px-8 md:px-12 md:py-28"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="Milestones & recognition" title="Achievements" number="05" description="Make room for hackathons, awards, certifications, publications, and other verifiable milestones."/><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3].map(n=><article key={n} className="group min-h-64 rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition-colors hover:border-accent/40 sm:p-7"><div className="flex items-center justify-between"><span className="font-mono text-xs tracking-widest text-accent">0{n}</span><ArrowUpRight size={17} className="text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"/></div><div className="mt-8"><EmptySlot label="Add achievement"/></div><div className="mt-4 h-1 w-12 rounded-full bg-white/10 transition-all group-hover:w-20 group-hover:bg-accent"/></article>)}</div></div></section>;
+ const achievements = [
+  { number: "01", type: "HACKATHON", title: "Hackathon finalist", detail: "Add event name, year, and result." },
+  { number: "02", type: "RESEARCH", title: "Research & publication", detail: "Add paper, publication, or research milestone." },
+  { number: "03", type: "CERTIFICATION", title: "Certification", detail: "Add certification title and issuing organisation." },
+  { number: "04", type: "PROJECT", title: "Project recognition", detail: "Add award or recognition for a project." },
+  { number: "05", type: "MILESTONE", title: "Another milestone", detail: "Add a verifiable achievement here." },
+ ];
+ return (
+  <section id="achievements" className="relative overflow-hidden border-t border-white/10 bg-background px-5 py-20 sm:px-8 md:px-12 md:py-28">
+   <style>{`
+    .achievement-ring-scene { position:relative; height:390px; perspective:1100px; perspective-origin:50% 44%; overflow:hidden; isolation:isolate; }
+    .achievement-ring-scene:before { content:""; position:absolute; z-index:0; inset:12% 8% 4%; background:radial-gradient(ellipse at center,rgba(255,255,255,.055),transparent 67%); pointer-events:none; }
+    .achievement-ring { position:absolute; z-index:1; inset:0; transform-style:preserve-3d; animation:achievement-ring-turn 28s linear infinite; }
+    .achievement-ring-scene:hover .achievement-ring, .achievement-ring-scene:focus-within .achievement-ring { animation-play-state:paused; }
+    .achievement-ring-card { position:absolute; top:50%; left:50%; width:190px; height:250px; margin:-125px 0 0 -95px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; backface-visibility:hidden; border:1px solid rgba(255,255,255,.16); border-radius:14px; background:linear-gradient(145deg,#222229,#121216 72%); box-shadow:0 22px 55px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06); color:#f4f2f1; }
+    .achievement-ring-card:nth-child(1) { transform:rotateY(0deg) translateZ(245px); }
+    .achievement-ring-card:nth-child(2) { transform:rotateY(72deg) translateZ(245px); }
+    .achievement-ring-card:nth-child(3) { transform:rotateY(144deg) translateZ(245px); }
+    .achievement-ring-card:nth-child(4) { transform:rotateY(216deg) translateZ(245px); }
+    .achievement-ring-card:nth-child(5) { transform:rotateY(288deg) translateZ(245px); }
+    .achievement-ring-card .achievement-ring-mark { width:100%; height:96px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:8px; background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.025)); }
+    .achievement-ring-card .achievement-ring-mark span { display:block; font:500 38px/1 ui-monospace,monospace; letter-spacing:-.1em; color:rgba(245,243,240,.9); }
+    .achievement-ring-card .achievement-ring-type { font:10px/1.4 ui-monospace,monospace; letter-spacing:.15em; color:#b5b4be; }
+    .achievement-ring-card .achievement-ring-title { font-size:17px; line-height:1.2; letter-spacing:-.04em; font-weight:600; }
+    .achievement-ring-card .achievement-ring-detail { margin-top:8px; font-size:11px; line-height:1.6; color:#a5a4ae; }
+    .achievement-ring-floor { position:absolute; z-index:0; left:15%; right:15%; bottom:18px; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent); }
+    @keyframes achievement-ring-turn { from { transform:rotateY(0deg); } to { transform:rotateY(360deg); } }
+    @media (max-width:640px) {
+     .achievement-ring-scene { height:330px; perspective:850px; }
+     .achievement-ring-card { width:155px; height:220px; margin:-110px 0 0 -77.5px; padding:14px; }
+     .achievement-ring-card:nth-child(1) { transform:rotateY(0deg) translateZ(190px); }
+     .achievement-ring-card:nth-child(2) { transform:rotateY(72deg) translateZ(190px); }
+     .achievement-ring-card:nth-child(3) { transform:rotateY(144deg) translateZ(190px); }
+     .achievement-ring-card:nth-child(4) { transform:rotateY(216deg) translateZ(190px); }
+     .achievement-ring-card:nth-child(5) { transform:rotateY(288deg) translateZ(190px); }
+     .achievement-ring-card .achievement-ring-mark { height:76px; }
+     .achievement-ring-card .achievement-ring-mark span { font-size:30px; }
+     .achievement-ring-card .achievement-ring-title { font-size:15px; }
+    }
+    @media (prefers-reduced-motion:reduce) { .achievement-ring { animation:none; transform:rotateY(-12deg); } }
+   `}</style>
+   <div className="mx-auto max-w-7xl">
+    <SectionHeading eyebrow="Milestones & recognition" title="Achievements" number="05" description="A rotating collection of milestones, recognition, and things worth celebrating."/>
+    <div className="relative rounded-2xl border border-white/10 bg-[#101014] px-2 py-4 sm:px-5 sm:py-6">
+     <div className="achievement-ring-scene" aria-label="Rotating 3D carousel of achievement cards">
+      <div className="achievement-ring">
+       {achievements.map((item) => <article key={item.number} className="achievement-ring-card">
+        <div className="flex items-center justify-between"><span className="achievement-ring-type">{item.type}</span><span className="font-mono text-[10px] text-white/45">{item.number} / 05</span></div>
+        <div className="achievement-ring-mark"><span>✳ {item.number}</span></div>
+        <div><h3 className="achievement-ring-title">{item.title}</h3><p className="achievement-ring-detail">{item.detail}</p></div>
+       </article>)}
+      </div>
+      <div className="achievement-ring-floor"/>
+     </div>
+     <p className="mt-1 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">A few milestones · Hover to pause</p>
+    </div>
+   </div>
+  </section>
+ );
 }
 export function CurrentlyBuilding() {
  return <section id="currently-building" className="border-t border-white/10 bg-[#17171c] px-5 py-20 sm:px-8 md:px-12 md:py-28"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="On the workbench" title="Currently Building" number="06" description="A snapshot of what you're working on right now. Update the status and next milestone as your focus changes."/><div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]"><div className="flex min-h-[300px] flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-9"><div className="flex items-center justify-between"><span className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground"><span className="h-1.5 w-1.5 rounded-full bg-accent"/>In progress</span><Terminal size={18} className="text-muted-foreground"/></div><div className="py-10"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">Project title</p><div className="mt-4"><EmptySlot label="Add what you're building"/></div></div><div className="flex justify-between border-t border-white/10 pt-4 text-xs text-muted-foreground"><span>Next milestone</span><span className="font-mono">— / —</span></div></div><div className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-8"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">Build notes</p><h3 className="mt-3 text-2xl font-medium">What I’m exploring</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">Use this space for experiments, learnings, blockers, or next steps.</p><div className="mt-6 space-y-3"><EmptySlot label="Add a progress note"/><EmptySlot label="Add a next step"/></div></div></div></div></section>;
