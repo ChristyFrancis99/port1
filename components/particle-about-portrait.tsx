@@ -59,30 +59,8 @@ export function ParticleAboutPortrait() {
         return
       }
 
-      // Estimate the background color from the image edges. Remove only pixels
-      // close to that color; flood-fill removal incorrectly eats dark clothing
-      // and other details connected to the outer background.
-      let br = 0, bg = 0, bb = 0, samples = 0
-      const borderSample = (x: number, y: number) => {
-        const i = (y * iw + x) * 4
-        if (pixels.data[i + 3] < 10) return
-        br += pixels.data[i]
-        bg += pixels.data[i + 1]
-        bb += pixels.data[i + 2]
-        samples++
-      }
-      for (let x = 0; x < iw; x += Math.max(1, Math.floor(iw / 80))) {
-        borderSample(x, 0)
-        borderSample(x, ih - 1)
-      }
-      for (let y = 0; y < ih; y += Math.max(1, Math.floor(ih / 80))) {
-        borderSample(0, y)
-        borderSample(iw - 1, y)
-      }
-      br /= Math.max(1, samples)
-      bg /= Math.max(1, samples)
-      bb /= Math.max(1, samples)
-
+      // Use luminance rather than deleting pixels by similarity to the edge color.
+      // Edge-color removal also deletes dark clothes/hair when they touch a dark background.
       const gap = width < 640 ? 3 : 2
       const ox = (width - iw) / 2
       const oy = (height - ih) / 2
@@ -90,23 +68,26 @@ export function ParticleAboutPortrait() {
       for (let y = 0; y < ih; y += gap) {
         for (let x = 0; x < iw; x += gap) {
           const i = (y * iw + x) * 4
-          const alpha = pixels.data[i + 3] / 255
-          if (alpha < 0.12) continue
+          const sourceAlpha = pixels.data[i + 3] / 255
+          if (sourceAlpha < 0.12) continue
+
           const red = pixels.data[i]
           const green = pixels.data[i + 1]
           const blue = pixels.data[i + 2]
-          const bgDistance = Math.sqrt((red - br) ** 2 + (green - bg) ** 2 + (blue - bb) ** 2)
-          // Keep fine dark fabric/hair detail while dropping flat background pixels.
-          if (bgDistance < 34) continue
           const lum = (red * 0.2126 + green * 0.7152 + blue * 0.0722) / 255
+
+          // Very dark background pixels stay invisible on the dark canvas,
+          // while highlights and texture in hair, face, sleeves, and trousers remain.
+          if (lum < 0.035) continue
+
           const tx = ox + x + gap / 2
           const ty = oy + y + gap / 2
           next.push({
             x: tx + (reducedMotion ? 0 : (Math.random() - 0.5) * width * 0.7),
             y: ty + (reducedMotion ? 0 : (Math.random() - 0.5) * height * 0.7),
             tx, ty, vx: 0, vy: 0,
-            r: 0.35 + lum * 0.48,
-            shade: Math.round(72 + lum * 183),
+            r: 0.35 + Math.pow(lum, 0.7) * 0.55,
+            shade: Math.round(58 + Math.pow(lum, 0.78) * 197),
             phase: Math.random() * Math.PI * 2,
           })
         }
