@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import dynamic from 'next/dynamic'
 import { BADGE_IDENTITY } from '@/lib/badge-config'
 import { BadgeFallback } from './badge-fallback'
@@ -33,7 +33,9 @@ function subscribeReducedMotion(cb: () => void) {
 }
 
 export function Hero() {
-  const [released, setReleased] = useState(false)
+  // Release physics immediately: the card's initial pose already contains the
+  // lifted entrance position, so the simulation itself creates the drop.
+  const [released] = useState(true)
 
   const webgl = useSyncExternalStore(noopSubscribe, detectWebGL, () => null)
   const reducedMotion = useSyncExternalStore(
@@ -42,19 +44,11 @@ export function Hero() {
     () => false,
   )
 
-  useEffect(() => {
-    // A timer rather than an animation-frame callback, so the badge still drops
-    // when the page sits in a throttled or background frame.
-    const id = window.setTimeout(() => setReleased(true), reducedMotion ? 0 : 350)
-    return () => window.clearTimeout(id)
-  }, [reducedMotion])
-
   return (
     <section className="relative h-svh w-full overflow-hidden">
       <ParticleName text="CHRISTY" reducedMotion={reducedMotion} />
       <div
         className="absolute inset-0 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700"
-        onPointerDown={() => setReleased(true)}
         role="img"
         aria-label={`Interactive 3D ID badge for ${BADGE_IDENTITY.name}, ${BADGE_IDENTITY.role}, hanging from a lanyard. Drag to swing, click to flip.`}
       >
