@@ -25,7 +25,7 @@ export default function Page() {
       <TerminalSection />
       <Contact />
       <FAQ />
-      <Footer />
     </main>
+    <Footer />
   )
 }
