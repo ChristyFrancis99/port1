@@ -68,22 +68,27 @@ export function FAQ() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#101014] px-5 py-8 sm:px-8 md:px-12">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <a href="#top" className="group inline-flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 font-mono text-xs text-accent transition-colors group-hover:border-accent/50">CF</span>
-          <span><span className="block text-sm font-medium text-foreground">Christy Francis</span><span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">Creative developer</span></span>
-        </a>
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-3 text-xs text-muted-foreground">
-          <a href="#about" className="transition-colors hover:text-foreground">About</a>
-          <a href="#projects" className="transition-colors hover:text-foreground">Projects</a>
-          <a href="#skills" className="transition-colors hover:text-foreground">Skills</a>
-          <a href="#faq" className="transition-colors hover:text-foreground">FAQ</a>
-          <a href="#contact" className="transition-colors hover:text-foreground">Contact</a>
-        </nav>
-        <div className="flex items-center justify-between gap-5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground sm:justify-end">
-          <span>© {new Date().getFullYear()} CF</span>
-          <a href="#top" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">Back to top <ArrowUpRight size={12}/></a>
+    <footer className="overflow-hidden border-t border-white/20 bg-black px-6 pt-9 sm:px-10 md:px-12 md:pt-12">
+      <div className="mx-auto max-w-[1600px]">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-[1fr_1fr_1fr]">
+          <a href="#top" aria-label="Christy Francis home" className="col-span-2 row-span-2 w-fit font-serif text-5xl leading-none tracking-[-0.08em] text-white transition-opacity hover:opacity-70 sm:col-span-1 sm:row-span-1 sm:text-6xl md:text-7xl">CF</a>
+          <nav aria-label="Main footer navigation" className="flex flex-col items-start gap-1 text-sm leading-[1.25] text-white sm:text-base md:text-lg">
+            <a href="#top" className="transition-opacity hover:opacity-60">Home</a>
+            <a href="#about" className="transition-opacity hover:opacity-60">About Me</a>
+            <a href="#projects" className="transition-opacity hover:opacity-60">My Projects</a>
+          </nav>
+          <nav aria-label="More footer navigation" className="flex flex-col items-start gap-1 text-sm leading-[1.25] text-white sm:text-base md:text-lg">
+            <a href="#achievements" className="transition-opacity hover:opacity-60">Achievements</a>
+            <a href="#contact" className="transition-opacity hover:opacity-60">Contact</a>
+            <a href="#faq" className="transition-opacity hover:opacity-60">FAQ</a>
+          </nav>
+        </div>
+        <div className="mt-10 border-b border-white/20 pt-2 sm:mt-12 md:mt-16">
+          <p aria-label="Christy" className="whitespace-nowrap text-center font-serif text-[18vw] font-normal leading-[0.78] tracking-[-0.065em] text-white sm:text-[17vw] md:text-[16vw]">CHRISTY</p>
+        </div>
+        <div className="flex min-h-9 items-center justify-between gap-4 py-2 text-[10px] text-white sm:text-xs">
+          <span>@copyright</span>
+          <a href="#top" className="transition-opacity hover:opacity-60">Back to top ↑</a>
         </div>
       </div>
     </footer>
