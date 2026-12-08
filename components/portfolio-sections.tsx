@@ -27,5 +27,65 @@ export function TerminalSection() {
  return <section id="terminal" className="border-t border-white/10 bg-background px-5 py-20 sm:px-8 md:px-12 md:py-28"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="A little something interactive" title="Developer Terminal" number="07" description="Explore the portfolio through simple terminal commands."/><div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-[#101014] shadow-2xl"><div className="flex items-center gap-2 border-b border-white/10 px-5 py-4"><span className="h-2.5 w-2.5 rounded-full bg-[#f87171]"/><span className="h-2.5 w-2.5 rounded-full bg-[#fbbf24]"/><span className="h-2.5 w-2.5 rounded-full bg-[#4ade80]"/><span className="ml-3 font-mono text-[10px] text-muted-foreground">christy@portfolio ~</span></div><div className="min-h-44 p-5 font-mono text-xs leading-7 sm:p-7 sm:text-sm"><p className="text-muted-foreground">{output}</p><form onSubmit={handleSubmit} className="mt-5 flex items-center gap-3"><span className="text-accent">➜</span><label htmlFor="portfolio-command" className="sr-only">Enter terminal command</label><input id="portfolio-command" value={command} onChange={e=>setCommand(e.target.value)} placeholder="type a command…" className="min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground/60" autoComplete="off"/><button type="submit" className="rounded-md border border-white/10 px-3 py-1.5 text-[10px] text-muted-foreground hover:border-accent/50 hover:text-foreground">RUN</button></form></div></div></div></section>;
 }
 export function Contact() {
- return <section id="contact" className="border-t border-white/10 bg-[#17171c] px-5 py-20 sm:px-8 md:px-12 md:py-32"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="Have something in mind?" title="Let’s Connect" number="08" description="Leave space for contact details, collaborations, and opportunities."/><div className="grid gap-5 lg:grid-cols-[1fr_0.8fr]"><div className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-9"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">Start a conversation</p><h3 className="mt-4 max-w-xl text-3xl font-medium sm:text-4xl">Good things start with a hello.</h3><div className="mt-8 grid gap-3 sm:grid-cols-2"><EmptySlot label="Add your email"/><EmptySlot label="Add preferred contact"/></div><div className="mt-4"><EmptySlot label="Add contact form or booking link"/></div></div><div className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-9"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">Elsewhere online</p><div className="mt-5 space-y-3">{[{label:"GitHub",icon:Code2},{label:"LinkedIn",icon:ArrowUpRight},{label:"Email",icon:Mail}].map(({label,icon:Icon})=><div key={label} className="flex items-center justify-between rounded-xl border border-dashed border-white/15 px-4 py-4 text-sm text-muted-foreground hover:border-accent/40"><span className="flex items-center gap-3"><Icon size={16}/>{label}</span><span className="font-mono text-[10px] uppercase tracking-widest">Add link</span></div>)}</div><div className="mt-auto flex items-center gap-2 pt-10 text-xs text-muted-foreground"><ArrowDownRight size={15}/>Resume / CV link goes here</div></div></div><div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><span>Christy Francis © {new Date().getFullYear()}</span><a href="#top" className="inline-flex items-center gap-2 hover:text-foreground">Back to top <ArrowUpRight size={12}/></a></div></div></section>;
+ return <section id="contact" className="border-t border-white/10 bg-[#17171c] px-5 py-20 sm:px-8 md:px-12 md:py-32"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="Have something in mind?" title="Let’s Connect" number="08" description="Leave space for contact details, collaborations, and opportunities."/><div className="grid gap-5 lg:grid-cols-[1fr_0.8fr]"><div className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-9"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">Start a conversation</p><h3 className="mt-4 max-w-xl text-3xl font-medium sm:text-4xl">Good things start with a hello.</h3><div className="mt-8 grid gap-3 sm:grid-cols-2"><EmptySlot label="Add your email"/><EmptySlot label="Add preferred contact"/></div><div className="mt-4"><EmptySlot label="Add contact form or booking link"/></div></div><div className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-9"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">Elsewhere online</p><div className="mt-5 space-y-3">{[{label:"GitHub",icon:Code2},{label:"LinkedIn",icon:ArrowUpRight},{label:"Email",icon:Mail}].map(({label,icon:Icon})=><div key={label} className="flex items-center justify-between rounded-xl border border-dashed border-white/15 px-4 py-4 text-sm text-muted-foreground hover:border-accent/40"><span className="flex items-center gap-3"><Icon size={16}/>{label}</span><span className="font-mono text-[10px] uppercase tracking-widest">Add link</span></div>)}</div><div className="mt-auto flex items-center gap-2 pt-10 text-xs text-muted-foreground"><ArrowDownRight size={15}/>Resume / CV link goes here</div></div></div></div></section>;
+}
+
+
+const faqItems = [
+  { question: "What kind of projects do you work on?", answer: "I enjoy building thoughtful web experiences, interactive interfaces, AI and machine-learning projects, and experiments with 3D and motion." },
+  { question: "Which technologies do you use?", answer: "My toolkit evolves with each project. Explore the Skills & Tech Stack section for the languages, frameworks, and tools I work with." },
+  { question: "Are you open to collaborations?", answer: "Yes — I’m open to learning together, collaborating on interesting ideas, and exploring suitable opportunities. Use the contact section to reach out." },
+  { question: "Where can I see your projects and source code?", answer: "Visit the My Projects section to explore selected work. Source-code links can be added to individual project pages where available." },
+  { question: "How can I contact you?", answer: "Use the contact section above to add your preferred email, professional profiles, and any other contact links." },
+];
+
+export function FAQ() {
+  const [openItem, setOpenItem] = useState<number | null>(0);
+  return (
+    <section id="faq" className="border-t border-white/10 bg-background px-5 py-20 sm:px-8 md:px-12 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading eyebrow="Good questions" title="FAQ" number="09" description="A few quick answers about my work, tools, and how to get in touch." />
+        <div className="mx-auto max-w-4xl divide-y divide-white/10 border-y border-white/10">
+          {faqItems.map((item, index) => {
+            const isOpen = openItem === index;
+            return (
+              <article key={item.question} className="py-1">
+                <button type="button" aria-expanded={isOpen} onClick={() => setOpenItem(isOpen ? null : index)} className="flex w-full items-center justify-between gap-5 py-5 text-left sm:py-6">
+                  <span className="flex items-start gap-4 sm:gap-6"><span className="pt-1 font-mono text-[10px] tracking-widest text-accent">0{index + 1}</span><span className="text-base font-medium text-foreground sm:text-lg">{item.question}</span></span>
+                  <Plus size={17} className={`shrink-0 text-muted-foreground transition-transform duration-300 ${isOpen ? "rotate-45 text-accent" : ""}`} />
+                </button>
+                <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                  <div className="overflow-hidden"><p className="max-w-2xl pb-6 pl-8 text-sm leading-7 text-muted-foreground sm:pl-10">{item.answer}</p></div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="border-t border-white/10 bg-[#101014] px-5 py-8 sm:px-8 md:px-12">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <a href="#top" className="group inline-flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 font-mono text-xs text-accent transition-colors group-hover:border-accent/50">CF</span>
+          <span><span className="block text-sm font-medium text-foreground">Christy Francis</span><span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">Creative developer</span></span>
+        </a>
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-3 text-xs text-muted-foreground">
+          <a href="#about" className="transition-colors hover:text-foreground">About</a>
+          <a href="#projects" className="transition-colors hover:text-foreground">Projects</a>
+          <a href="#skills" className="transition-colors hover:text-foreground">Skills</a>
+          <a href="#faq" className="transition-colors hover:text-foreground">FAQ</a>
+          <a href="#contact" className="transition-colors hover:text-foreground">Contact</a>
+        </nav>
+        <div className="flex items-center justify-between gap-5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground sm:justify-end">
+          <span>© {new Date().getFullYear()} CF</span>
+          <a href="#top" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">Back to top <ArrowUpRight size={12}/></a>
+        </div>
+      </div>
+    </footer>
+  );
 }
