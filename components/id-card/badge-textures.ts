@@ -76,7 +76,7 @@ function drawBarcode(
 
 function drawCardFront(
   ctx: CanvasRenderingContext2D,
-  _avatar: HTMLImageElement | null,
+  avatar: HTMLImageElement | null,
 ) {
   const photoX = 48
   ctx.clearRect(0, 0, TEX_W, TEX_H)
@@ -94,8 +94,24 @@ function drawCardFront(
   const photoW = TEX_W - photoX * 2
   const photoH = px(1.92)
   roundRect(ctx, photoX, photoY, photoW, photoH, 30)
+  ctx.save()
+  ctx.clip()
   ctx.fillStyle = '#cfced6'
-  ctx.fill()
+  ctx.fillRect(photoX, photoY, photoW, photoH)
+  if (avatar) {
+    const scale = Math.max(photoW / avatar.width, photoH / avatar.height)
+    const drawW = avatar.width * scale
+    const drawH = avatar.height * scale
+    ctx.drawImage(
+      avatar,
+      photoX + (photoW - drawW) / 2,
+      photoY + (photoH - drawH) / 2,
+      drawW,
+      drawH,
+    )
+  }
+  ctx.restore()
+  roundRect(ctx, photoX, photoY, photoW, photoH, 30)
   ctx.lineWidth = 7
   ctx.strokeStyle = ACCENT
   ctx.stroke()
