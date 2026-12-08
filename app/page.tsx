@@ -14,18 +14,20 @@ import {
 
 export default function Page() {
   return (
-    <main id="top" className="overflow-x-hidden">
-      <Hero />
-      <About />
-      <Projects />
-      <Skills />
-      <Journey />
-      <Achievements />
-      <CurrentlyBuilding />
-      <TerminalSection />
-      <Contact />
-      <FAQ />
-    </main>
-    <Footer />
+    <>
+      <main id="top" className="overflow-x-hidden">
+        <Hero />
+        <About />
+        <Projects />
+        <Skills />
+        <Journey />
+        <Achievements />
+        <CurrentlyBuilding />
+        <TerminalSection />
+        <Contact />
+        <FAQ />
+      </main>
+      <Footer />
+    </>
   )
 }
