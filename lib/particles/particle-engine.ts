@@ -362,9 +362,10 @@ export class ParticleEngine {
       this.assemblyEnd = now
       return
     }
-    const cx = this.frame.x + this.frame.width / 2
-    const cy = this.frame.y + this.frame.height / 2
-    const radius = Math.max(this.frame.width, this.frame.height) * 0.55
+    // Scatter across the full viewport, not just around the portrait frame.
+    const cx = this.viewWidth / 2
+    const cy = this.viewHeight / 2
+    const radius = Math.hypot(this.viewWidth, this.viewHeight) * 0.58
     let maxDelay = 0
     for (let i = 0; i < this.count; i++) {
       const angle = Math.random() * TAU
@@ -373,7 +374,7 @@ export class ParticleEngine {
       this.y[i] = cy + Math.sin(angle) * r
       this.vx[i] = 0
       this.vy[i] = 0
-      const vertical = (this.ty[i] - this.frame.y) / this.frame.height
+      const vertical = Math.max(0, Math.min(1, this.ty[i] / Math.max(1, this.viewHeight)))
       const d = Math.random() * 450 + vertical * 450
       this.delay[i] = d
       if (d > maxDelay) maxDelay = d
