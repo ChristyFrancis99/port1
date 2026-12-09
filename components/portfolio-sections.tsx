@@ -90,32 +90,156 @@ export function Contact() {
 
 
 const faqItems = [
-  { question: "What kind of projects do you work on?", answer: "I enjoy building thoughtful web experiences, interactive interfaces, AI and machine-learning projects, and experiments with 3D and motion." },
-  { question: "Which technologies do you use?", answer: "My toolkit evolves with each project. Explore the Skills & Tech Stack section for the languages, frameworks, and tools I work with." },
-  { question: "Are you open to collaborations?", answer: "Yes — I’m open to learning together, collaborating on interesting ideas, and exploring suitable opportunities. Use the contact section to reach out." },
-  { question: "Where can I see your projects and source code?", answer: "Visit the My Projects section to explore selected work. Source-code links can be added to individual project pages where available." },
-  { question: "How can I contact you?", answer: "Use the contact section above to add your preferred email, professional profiles, and any other contact links." },
+  {
+    question: "What kind of projects do you work on?",
+    answer: "I like building interactive web experiences, AI and machine-learning projects, and creative experiments that combine code, motion, and 3D."
+  },
+  {
+    question: "Which technologies do you use?",
+    answer: "I work across web development and AI/ML, choosing tools based on the problem. My portfolio experiments include React, Next.js, TypeScript, canvas-based particles, and animation libraries."
+  },
+  {
+    question: "Are you open to collaborations?",
+    answer: "Absolutely. I’m interested in collaborating on thoughtful ideas, learning with other builders, and working on projects where design and technology meet."
+  },
+  {
+    question: "Where can I see your projects and source code?",
+    answer: "Explore the My Projects section on this portfolio. You can also visit my GitHub profile to browse repositories and follow what I’m building."
+  },
+  {
+    question: "How can I contact you?",
+    answer: "Head to the Contact section and reach out through the contact details or professional links listed there."
+  },
+  {
+    question: "What challenges have you faced while building a project, and how did you overcome them?",
+    answer: "A recurring challenge is making ambitious animations behave smoothly across screen sizes. I break the issue into smaller parts, inspect the rendering and layout, test different devices, and refine performance without losing the original design."
+  },
+  {
+    question: "What technologies are you currently learning?",
+    answer: "I’m exploring richer 3D interactions, physics-driven motion, and ways to combine AI with polished, responsive user experiences. I keep experimenting and let each project guide what I learn next."
+  },
+  {
+    question: "Where do you see yourself in the next 3–5 years?",
+    answer: "I hope to become a strong creative technologist who can take an idea from concept to a useful, well-crafted product—especially at the intersection of AI, immersive interfaces, and thoughtful design."
+  },
 ];
 
 export function FAQ() {
-  const [openItem, setOpenItem] = useState<number | null>(0);
+  const [flippedItems, setFlippedItems] = useState<number[]>([]);
+  const toggleCard = (index: number) => {
+    setFlippedItems((current) =>
+      current.includes(index) ? current.filter((item) => item !== index) : [...current, index]
+    );
+  };
+
   return (
     <section id="faq" className="border-t border-white/10 bg-background px-5 py-20 sm:px-8 md:px-12 md:py-28">
+      <style>{`
+        .faq-cluster {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-auto-rows: 142px;
+          gap: 14px;
+          align-items: stretch;
+        }
+        .faq-card { min-width: 0; min-height: 0; perspective: 1200px; outline: none; }
+        .faq-card-inner {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          transform-style: preserve-3d;
+          transition: transform 650ms cubic-bezier(.2,.75,.2,1);
+        }
+        .faq-card:hover .faq-card-inner,
+        .faq-card:focus-visible .faq-card-inner,
+        .faq-card.is-flipped .faq-card-inner { transform: rotateY(180deg); }
+        .faq-card-face {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          overflow: hidden;
+          padding: clamp(15px, 2vw, 25px);
+          border: 1px solid rgba(255,255,255,.14);
+          border-radius: 14px;
+          -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+        }
+        .faq-card-front {
+          background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
+          color: var(--foreground);
+        }
+        .faq-card-front:after {
+          content: "";
+          position: absolute;
+          width: 120px;
+          height: 120px;
+          right: -52px;
+          bottom: -58px;
+          border: 1px solid rgba(255,255,255,.12);
+          border-radius: 50%;
+          box-shadow: 0 0 0 15px rgba(255,255,255,.018), 0 0 0 30px rgba(255,255,255,.012);
+          pointer-events: none;
+        }
+        .faq-card-back {
+          transform: rotateY(180deg);
+          background: var(--accent);
+          border-color: rgba(255,255,255,.2);
+          color: white;
+        }
+        .faq-card:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .faq-card:nth-child(2) { grid-column: span 1; grid-row: span 1; }
+        .faq-card:nth-child(3) { grid-column: span 1; grid-row: span 2; }
+        .faq-card:nth-child(4) { grid-column: span 2; grid-row: span 1; }
+        .faq-card:nth-child(5) { grid-column: span 1; grid-row: span 2; }
+        .faq-card:nth-child(6) { grid-column: span 2; grid-row: span 2; }
+        .faq-card:nth-child(7) { grid-column: span 1; grid-row: span 1; }
+        .faq-card:nth-child(8) { grid-column: span 1; grid-row: span 1; }
+        @media (max-width: 760px) {
+          .faq-cluster { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 10px; }
+          .faq-card:nth-child(1), .faq-card:nth-child(4), .faq-card:nth-child(6) { grid-column: span 2; grid-row: span 1; }
+          .faq-card:nth-child(3), .faq-card:nth-child(5) { grid-column: span 1; grid-row: span 2; }
+          .faq-card:nth-child(2), .faq-card:nth-child(7), .faq-card:nth-child(8) { grid-column: span 1; grid-row: span 1; }
+        }
+        @media (max-width: 430px) {
+          .faq-cluster { grid-auto-rows: 142px; gap: 8px; }
+          .faq-card-face { padding: 13px; border-radius: 11px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .faq-card-inner { transition-duration: 1ms; }
+        }
+      `}</style>
       <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow="Good questions" title="FAQ" number="09" description="A few quick answers about my work, tools, and how to get in touch." />
-        <div className="mx-auto max-w-4xl divide-y divide-white/10 border-y border-white/10">
+        <SectionHeading eyebrow="Questions, answered" title="FAQ" number="09" description="Pick a card, flip it over, and get to know how I think, build, and collaborate." />
+        <div className="faq-cluster" aria-label="Frequently asked questions. Select a card to reveal its answer.">
           {faqItems.map((item, index) => {
-            const isOpen = openItem === index;
+            const isFlipped = flippedItems.includes(index);
             return (
-              <article key={item.question} className="py-1">
-                <button type="button" aria-expanded={isOpen} onClick={() => setOpenItem(isOpen ? null : index)} className="flex w-full items-center justify-between gap-5 py-5 text-left sm:py-6">
-                  <span className="flex items-start gap-4 sm:gap-6"><span className="pt-1 font-mono text-[10px] tracking-widest text-accent">0{index + 1}</span><span className="text-base font-medium text-foreground sm:text-lg">{item.question}</span></span>
-                  <Plus size={17} className={`shrink-0 text-muted-foreground transition-transform duration-300 ${isOpen ? "rotate-45 text-accent" : ""}`} />
-                </button>
-                <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                  <div className="overflow-hidden"><p className="max-w-2xl pb-6 pl-8 text-sm leading-7 text-muted-foreground sm:pl-10">{item.answer}</p></div>
-                </div>
-              </article>
+              <button
+                key={item.question}
+                type="button"
+                aria-pressed={isFlipped}
+                aria-label={`${isFlipped ? "Hide answer for" : "Show answer for"}: ${item.question}`}
+                onClick={() => toggleCard(index)}
+                className={`faq-card text-left ${isFlipped ? "is-flipped" : ""}`}
+              >
+                <span className="faq-card-inner">
+                  <span className="faq-card-face faq-card-front">
+                    <span className="flex items-center justify-between gap-3">
+                      <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-accent sm:text-[10px]">FAQ / {String(index + 1).padStart(2, "0")}</span>
+                      <span className="font-mono text-[9px] text-muted-foreground">↗</span>
+                    </span>
+                    <span className="relative z-[1] mt-5 text-base font-semibold leading-snug tracking-[-0.035em] sm:text-lg md:text-xl">{item.question}</span>
+                    <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-muted-foreground">Tap to reveal ↻</span>
+                  </span>
+                  <span className="faq-card-face faq-card-back">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/70">Answer / {String(index + 1).padStart(2, "0")}</span>
+                    <span className="mt-3 text-xs leading-relaxed sm:text-sm sm:leading-6">{item.answer}</span>
+                    <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-white/70">Tap to flip back ↻</span>
+                  </span>
+                </span>
+              </button>
             );
           })}
         </div>
