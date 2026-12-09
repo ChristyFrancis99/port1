@@ -138,6 +138,28 @@ export class ParticleEngine {
     ) {
       return
     }
+
+    if (prev) {
+      const sameSize =
+        Math.abs(prev.width - frame.width) < 0.5 &&
+        Math.abs(prev.height - frame.height) < 0.5
+
+      // During scroll, translate current particles and their targets instead of
+      // rebuilding/resampling the portrait on every scroll event.
+      if (sameSize && this.count > 0) {
+        const dx = frame.x - prev.x
+        const dy = frame.y - prev.y
+        this.frame = frame
+        for (let i = 0; i < this.count; i++) {
+          this.tx[i] += dx
+          this.ty[i] += dy
+          this.x[i] += dx
+          this.y[i] += dy
+        }
+        return
+      }
+    }
+
     this.frame = frame
     this.rebuild(this.count === 0 || !this.hasRevealed ? 'assemble' : 'morph')
   }
