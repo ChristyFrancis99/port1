@@ -197,7 +197,7 @@ export function FAQ() {
         .faq-card:nth-child(3) { grid-column: span 1; grid-row: span 2; }
         .faq-card:nth-child(4) { grid-column: span 1; grid-row: span 3; }
         .faq-card:nth-child(5) { grid-column: span 2; grid-row: span 1; }
-        .faq-card:nth-child(6) { grid-column: span 2; grid-row: span 1; }
+        .faq-card:nth-child(6) { grid-column: span 2; grid-row: span 2; }
         .faq-card:nth-child(7) { grid-column: span 1; grid-row: span 2; }
         .faq-card:nth-child(8) { grid-column: span 1; grid-row: span 2; }
         @media (max-width: 900px) {
