@@ -142,8 +142,9 @@ export function FAQ() {
           gap: 14px;
           align-items: stretch;
         }
-        .faq-card { min-width: 0; min-height: 0; perspective: 1200px; outline: none; }
+        .faq-card { display: block; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 14px; background: transparent; color: inherit; text-align: left; perspective: 1200px; outline: none; cursor: pointer; }
         .faq-card-inner {
+          display: block;
           position: relative;
           width: 100%;
           height: 100%;
