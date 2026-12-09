@@ -44,8 +44,8 @@ export function ParticleAboutPortrait() {
       if (cancelled) return
       const frameRect = frameEl.getBoundingClientRect()
       try {
-        engine.resize()
         // The canvas is viewport-fixed, so target coordinates are viewport coordinates.
+        // Avoid resizing the canvas while scrolling; resizing clears it and can flash.
         engine.setFrame({
           x: frameRect.left,
           y: frameRect.top,
