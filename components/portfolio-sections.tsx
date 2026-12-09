@@ -138,9 +138,9 @@ export function FAQ() {
         .faq-cluster {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
-          grid-auto-rows: 108px;
+          grid-auto-rows: clamp(82px, 9vw, 132px);
           grid-auto-flow: dense;
-          gap: 14px;
+          gap: 12px;
           align-items: stretch;
         }
         .faq-card { display: block; width: 100%; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 14px; background: transparent; color: inherit; text-align: left; perspective: 1200px; outline: none; cursor: pointer; }
@@ -163,7 +163,7 @@ export function FAQ() {
           flex-direction: column;
           justify-content: space-between;
           overflow: hidden;
-          padding: clamp(15px, 2vw, 25px);
+          padding: clamp(14px, 1.8vw, 24px);
           border: 1px solid rgba(255,255,255,.14);
           border-radius: 14px;
           -webkit-backface-visibility: hidden;
@@ -191,25 +191,24 @@ export function FAQ() {
           border-color: rgba(255,255,255,.2);
           color: white;
         }
-        /* Varied tile sizes; dense packing fills available holes while keeping a tight grid. */
-        .faq-card:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-        .faq-card:nth-child(2) { grid-column: span 1; grid-row: span 1; }
+        /* Fixed mosaic spans recreate the reference: varied tiles, tightly packed. */
+        .faq-card:nth-child(1) { grid-column: span 1; grid-row: span 3; }
+        .faq-card:nth-child(2) { grid-column: span 1; grid-row: span 2; }
         .faq-card:nth-child(3) { grid-column: span 1; grid-row: span 2; }
-        .faq-card:nth-child(4) { grid-column: span 2; grid-row: span 1; }
-        .faq-card:nth-child(5) { grid-column: span 1; grid-row: span 2; }
-        .faq-card:nth-child(6) { grid-column: span 2; grid-row: span 2; }
-        .faq-card:nth-child(7) { grid-column: span 1; grid-row: span 1; }
-        .faq-card:nth-child(8) { grid-column: span 1; grid-row: span 1; }
+        .faq-card:nth-child(4) { grid-column: span 1; grid-row: span 3; }
+        .faq-card:nth-child(5) { grid-column: span 2; grid-row: span 1; }
+        .faq-card:nth-child(6) { grid-column: span 2; grid-row: span 1; }
+        .faq-card:nth-child(7) { grid-column: span 1; grid-row: span 2; }
+        .faq-card:nth-child(8) { grid-column: span 1; grid-row: span 2; }
         @media (max-width: 900px) {
-          .faq-cluster { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 112px; gap: 12px; }
-          .faq-card:nth-child(1), .faq-card:nth-child(6) { grid-column: span 2; grid-row: span 2; }
-          .faq-card:nth-child(2), .faq-card:nth-child(4), .faq-card:nth-child(7), .faq-card:nth-child(8) { grid-column: span 1; grid-row: span 1; }
+          .faq-cluster { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 112px; gap: 10px; }
+          .faq-card:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+          .faq-card:nth-child(1), .faq-card:nth-child(4), .faq-card:nth-child(6) { grid-column: span 2; grid-row: span 2; }
           .faq-card:nth-child(3), .faq-card:nth-child(5) { grid-column: span 1; grid-row: span 2; }
         }
         @media (max-width: 560px) {
-          .faq-cluster { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 160px; gap: 10px; }
+          .faq-cluster { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 170px; gap: 10px; }
           .faq-card:nth-child(n) { grid-column: span 1; grid-row: span 1; }
-          .faq-card:nth-child(1), .faq-card:nth-child(6) { grid-row: span 2; }
         }
         @media (prefers-reduced-motion: reduce) {
           .faq-card-inner { transition-duration: 1ms; }
