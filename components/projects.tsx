@@ -70,8 +70,8 @@ export function Projects() {
         .project-carousel-track { position:relative; width:100%; height:390px; }
         .project-carousel-card { position:absolute; top:50%; left:50%; width:min(28vw, 350px); height:175px; min-width:0; padding:0; border:1px solid rgba(255,255,255,.12); border-radius:20px; overflow:hidden; text-align:left; color:#f6f5f7; background:#1a1a20; box-shadow:0 20px 55px rgba(0,0,0,.22); transform-origin:center center; transition:transform 850ms cubic-bezier(.2,.75,.2,1), opacity 850ms, filter 850ms, width 850ms, height 850ms; cursor:pointer; }
         .project-carousel-card[data-position="center"] { width:min(42vw, 540px); height:320px; transform:translate(-50%,-50%); opacity:1; z-index:5; filter:none; }
-        .project-carousel-card[data-position="left"] { transform:translate(calc(-50% - 43vw),-50%); opacity:.88; z-index:3; filter:saturate(.75); }
-        .project-carousel-card[data-position="right"] { transform:translate(calc(-50% + 43vw),-50%); opacity:.88; z-index:3; filter:saturate(.75); }
+        .project-carousel-card[data-position="left"] { transform:translate(calc(-50% - 37vw),-50%); opacity:.88; z-index:3; filter:saturate(.75); }
+        .project-carousel-card[data-position="right"] { transform:translate(calc(-50% + 37vw),-50%); opacity:.88; z-index:3; filter:saturate(.75); }
         .project-carousel-art { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; background:linear-gradient(135deg,#49375e,#171d3c 60%,#101015); }
         .project-carousel-card[data-art="1"] .project-carousel-art { background:linear-gradient(135deg,#633d72,#26213c 60%,#121219); }
         .project-carousel-card[data-art="2"] .project-carousel-art { background:linear-gradient(135deg,#146b70,#123747 60%,#10151c); }
@@ -93,8 +93,8 @@ export function Projects() {
           .project-carousel-track { height:320px; }
           .project-carousel-card { width:34vw; height:165px; border-radius:15px; }
           .project-carousel-card[data-position="center"] { width:68vw; height:255px; }
-          .project-carousel-card[data-position="left"] { transform:translate(calc(-50% - 42vw),-50%); }
-          .project-carousel-card[data-position="right"] { transform:translate(calc(-50% + 42vw),-50%); }
+          .project-carousel-card[data-position="left"] { transform:translate(calc(-50% - 34vw),-50%); }
+          .project-carousel-card[data-position="right"] { transform:translate(calc(-50% + 34vw),-50%); }
           .project-carousel-symbol { width:58px; height:68px; font-size:28px; }
           .project-carousel-copy { padding:20px 10px 10px; }
           .project-carousel-copy h3 { font-size:13px; }
