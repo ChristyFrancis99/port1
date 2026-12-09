@@ -66,10 +66,10 @@ export function Projects() {
         .projects-folder-hint { color:#85858f; font:10px/1.5 ui-monospace,monospace; letter-spacing:.16em; text-transform:uppercase; }
         @media (max-width: 480px) { .projects-folder { height:270px; } .projects-folder-back { top:58px; height:175px; } .projects-folder-file { height:166px; padding:13px 9px 10px; } .projects-folder-file:nth-of-type(2) { top:-4px; } .projects-folder-file:hover, .projects-folder-file:focus-visible { top:-20px; } .projects-file-title { font-size:9px; } .projects-file-preview { height:42px; } .projects-folder-front { height:72px; bottom:9px; } .projects-folder-tab { top:34px; } }
 
-        .project-carousel { position:relative; width:100vw; min-height:330px; margin-left:calc(50% - 50vw); overflow:hidden; perspective:1200px; isolation:isolate; }
-        .project-carousel-track { position:relative; width:100%; height:270px; }
-        .project-carousel-card { position:absolute; top:50%; left:50%; width:min(28vw, 350px); height:132px; min-width:0; padding:0; border:1px solid rgba(255,255,255,.12); border-radius:20px; overflow:hidden; text-align:left; color:#f6f5f7; background:#1a1a20; box-shadow:0 20px 55px rgba(0,0,0,.22); transform-origin:center center; transition:transform 850ms cubic-bezier(.2,.75,.2,1), opacity 850ms, filter 850ms, width 850ms, height 850ms; cursor:pointer; }
-        .project-carousel-card[data-position="center"] { width:min(42vw, 540px); height:212px; transform:translate(-50%,-50%); opacity:1; z-index:5; filter:none; }
+        .project-carousel { position:relative; width:100vw; min-height:390px; margin-left:calc(50% - 50vw); overflow:hidden; perspective:1200px; isolation:isolate; }
+        .project-carousel-track { position:relative; width:100%; height:330px; }
+        .project-carousel-card { position:absolute; top:50%; left:50%; width:min(28vw, 350px); height:175px; min-width:0; padding:0; border:1px solid rgba(255,255,255,.12); border-radius:20px; overflow:hidden; text-align:left; color:#f6f5f7; background:#1a1a20; box-shadow:0 20px 55px rgba(0,0,0,.22); transform-origin:center center; transition:transform 850ms cubic-bezier(.2,.75,.2,1), opacity 850ms, filter 850ms, width 850ms, height 850ms; cursor:pointer; }
+        .project-carousel-card[data-position="center"] { width:min(42vw, 540px); height:270px; transform:translate(-50%,-50%); opacity:1; z-index:5; filter:none; }
         .project-carousel-card[data-position="left"] { transform:translate(calc(-50% - 43vw),-50%); opacity:.88; z-index:3; filter:saturate(.75); }
         .project-carousel-card[data-position="right"] { transform:translate(calc(-50% + 43vw),-50%); opacity:.88; z-index:3; filter:saturate(.75); }
         .project-carousel-art { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; background:linear-gradient(135deg,#49375e,#171d3c 60%,#101015); }
@@ -89,10 +89,10 @@ export function Projects() {
         .project-carousel-dot { width:5px; height:5px; border:0; padding:0; border-radius:99px; background:rgba(255,255,255,.28); transition:width .3s,background .3s; }
         .project-carousel-dot[aria-current="true"] { width:18px; background:var(--accent); }
         @media (max-width:760px) {
-          .project-carousel { min-height:280px; }
-          .project-carousel-track { height:220px; }
-          .project-carousel-card { width:34vw; height:100px; border-radius:15px; }
-          .project-carousel-card[data-position="center"] { width:68vw; height:155px; }
+          .project-carousel { min-height:330px; }
+          .project-carousel-track { height:270px; }
+          .project-carousel-card { width:34vw; height:130px; border-radius:15px; }
+          .project-carousel-card[data-position="center"] { width:68vw; height:205px; }
           .project-carousel-card[data-position="left"] { transform:translate(calc(-50% - 42vw),-50%); }
           .project-carousel-card[data-position="right"] { transform:translate(calc(-50% + 42vw),-50%); }
           .project-carousel-symbol { width:58px; height:68px; font-size:28px; }
