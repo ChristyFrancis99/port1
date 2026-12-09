@@ -126,27 +126,63 @@ export function FAQ() {
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden border-t border-white/20 bg-black px-6 pt-9 sm:px-10 md:px-12 md:pt-12">
+    <footer className="relative isolate overflow-hidden border-t border-white/10 bg-[#111114] px-5 pb-4 pt-8 sm:px-8 sm:pt-10 md:px-12 md:pt-12">
       <div className="mx-auto max-w-[1600px]">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-[1fr_1fr_1fr]">
-          <a href="#top" aria-label="Christy Francis home" className="col-span-2 row-span-2 w-fit font-serif text-5xl leading-none tracking-[-0.08em] text-white transition-opacity hover:opacity-70 sm:col-span-1 sm:row-span-1 sm:text-6xl md:text-7xl">CF</a>
-          <nav aria-label="Main footer navigation" className="flex flex-col items-start gap-1 text-sm leading-[1.25] text-white sm:text-base md:text-lg">
-            <a href="#top" className="transition-opacity hover:opacity-60">Home</a>
-            <a href="#about" className="transition-opacity hover:opacity-60">About Me</a>
-            <a href="#projects" className="transition-opacity hover:opacity-60">My Projects</a>
-          </nav>
-          <nav aria-label="More footer navigation" className="flex flex-col items-start gap-1 text-sm leading-[1.25] text-white sm:text-base md:text-lg">
-            <a href="#achievements" className="transition-opacity hover:opacity-60">Achievements</a>
-            <a href="#contact" className="transition-opacity hover:opacity-60">Contact</a>
-            <a href="#faq" className="transition-opacity hover:opacity-60">FAQ</a>
-          </nav>
+        <div className="mb-8 flex items-center justify-between gap-4 sm:mb-10">
+          <span className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-white/70 sm:text-[10px]">
+            <span className="mr-2 h-1.5 w-1.5 rounded-full bg-accent" /> End of page · Start of something
+          </span>
+          <a href="#top" aria-label="Back to top" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 hover:border-accent hover:bg-accent hover:text-white">↑</a>
         </div>
-        <div className="mt-10 border-b border-white/20 pt-2 sm:mt-12 md:mt-16">
-          <p aria-label="Christy" className="whitespace-nowrap text-center font-serif text-[18vw] font-normal leading-[0.78] tracking-[-0.065em] text-white sm:text-[17vw] md:text-[16vw]">CHRISTY</p>
+
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.8fr_0.8fr_1.2fr] lg:gap-10">
+          <div className="col-span-2 lg:col-span-1">
+            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent sm:text-[10px]">Thanks for stopping by</p>
+            <h2 className="mt-3 max-w-sm text-2xl font-semibold leading-tight tracking-[-0.05em] text-white sm:text-3xl">Have an idea?<br />Let’s make it <span className="text-accent">real.</span></h2>
+            <a href="#contact" className="mt-5 inline-flex items-center gap-3 rounded-full border border-white/20 px-4 py-2.5 text-xs text-white transition-all duration-300 hover:border-accent hover:bg-accent">
+              Start a conversation <ArrowUpRight size={14} />
+            </a>
+          </div>
+
+          <nav aria-label="Footer navigation" className="flex flex-col items-start gap-2.5 text-sm text-white/65">
+            <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/35 sm:text-[10px]">Explore</p>
+            <a href="#top" className="transition-colors hover:text-accent">Home</a>
+            <a href="#about" className="transition-colors hover:text-accent">About me</a>
+            <a href="#projects" className="transition-colors hover:text-accent">Projects</a>
+            <a href="#skills" className="transition-colors hover:text-accent">Skills & tech</a>
+          </nav>
+
+          <nav aria-label="Connect links" className="flex flex-col items-start gap-2.5 text-sm text-white/65">
+            <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/35 sm:text-[10px]">Discover</p>
+            <a href="#achievements" className="transition-colors hover:text-accent">Achievements</a>
+            <a href="#faq" className="transition-colors hover:text-accent">FAQ</a>
+            <a href="#contact" className="transition-colors hover:text-accent">Contact</a>
+            <a href="https://github.com/ChristyFrancis99" target="_blank" rel="noreferrer" className="transition-colors hover:text-accent">GitHub ↗</a>
+          </nav>
+
+          <div className="col-span-2 lg:col-span-1">
+            <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/35 sm:text-[10px]">Currently curious about</p>
+            <p className="mt-3 max-w-sm text-sm leading-6 text-white/65">Creative development, artificial intelligence, machine learning, and immersive 3D experiences.</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {["AI / ML", "Web", "3D + Motion"].map((tag) => <span key={tag} className="rounded-full border border-white/12 px-3 py-1.5 font-mono text-[9px] uppercase tracking-wider text-white/60">{tag}</span>)}
+            </div>
+          </div>
         </div>
-        <div className="flex min-h-9 items-center justify-between gap-4 py-2 text-[10px] text-white sm:text-xs">
-          <span>@copyright</span>
-          <a href="#top" className="transition-opacity hover:opacity-60">Back to top ↑</a>
+
+        <div className="relative mt-12 overflow-hidden border-b border-t border-white/15 pt-5 sm:mt-16 sm:pt-7 md:mt-20">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-accent/[0.10] to-transparent" />
+          <p aria-label="Christy" className="relative whitespace-nowrap text-center font-serif text-[22vw] font-normal leading-[0.76] tracking-[-0.085em] text-white sm:text-[19vw] md:text-[17vw]">
+            CHRISTY<span className="text-accent">.</span>
+          </p>
+          <div className="relative mx-auto my-4 w-fit rounded-full border border-accent/50 bg-[#111114] px-4 py-2 font-mono text-[8px] uppercase tracking-[0.2em] text-white/75 sm:my-5 sm:text-[9px]">
+            Built with curiosity · Powered by ideas
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-2 py-4 text-[10px] text-white/40 sm:flex-row sm:items-center sm:justify-between sm:text-xs">
+          <span>© {new Date().getFullYear()} Christy Francis</span>
+          <span>Designed to explore. Built to create.</span>
+          <a href="#top" className="w-fit transition-colors hover:text-accent">Back to top ↑</a>
         </div>
       </div>
     </footer>
