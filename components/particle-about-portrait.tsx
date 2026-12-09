@@ -42,13 +42,13 @@ export function ParticleAboutPortrait() {
 
     const measure = () => {
       if (cancelled) return
-      const canvasRect = canvas.getBoundingClientRect()
       const frameRect = frameEl.getBoundingClientRect()
       try {
         engine.resize()
+        // The canvas is viewport-fixed, so target coordinates are viewport coordinates.
         engine.setFrame({
-          x: frameRect.left - canvasRect.left,
-          y: frameRect.top - canvasRect.top,
+          x: frameRect.left,
+          y: frameRect.top,
           width: frameRect.width,
           height: Math.max(0, frameRect.height - HINT_RESERVE_PX),
         })
@@ -64,6 +64,8 @@ export function ParticleAboutPortrait() {
     })
     resizeObserver.observe(frameEl)
     measure()
+    window.addEventListener('scroll', measure, { passive: true })
+    window.addEventListener('resize', measure, { passive: true })
 
     let activeObserver: IntersectionObserver | null = null
     let revealObserver: IntersectionObserver | null = null
@@ -120,6 +122,8 @@ export function ParticleAboutPortrait() {
     return () => {
       cancelled = true
       window.clearTimeout(resizeTimer)
+      window.removeEventListener('scroll', measure)
+      window.removeEventListener('resize', measure)
       resizeObserver.disconnect()
       activeObserver?.disconnect()
       revealObserver?.disconnect()
@@ -140,7 +144,7 @@ export function ParticleAboutPortrait() {
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-12 z-0 h-[calc(100%+6rem)] w-[calc(100%+6rem)] sm:-inset-16 sm:h-[calc(100%+8rem)] sm:w-[calc(100%+8rem)]"
+        className="pointer-events-none fixed inset-0 z-40 h-[100dvh] w-screen"
       />
       {error ? (
         <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
