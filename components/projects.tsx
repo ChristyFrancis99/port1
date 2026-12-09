@@ -37,7 +37,14 @@ const projects = [
 ];
 
 export function Projects() {
-  const [activeProject, setActiveProject] = useState<(typeof projects)[number] | null>(null);\n  const [carouselIndex, setCarouselIndex] = useState(0);\n\n  useEffect(() => {\n    if (activeProject) return;\n    const timer = window.setInterval(() => setCarouselIndex((index) => (index + 1) % projects.length), 3200);\n    return () => window.clearInterval(timer);\n  }, [activeProject]);
+  const [activeProject, setActiveProject] = useState<(typeof projects)[number] | null>(null);
+  const [carouselIndex, setCarouselIndex] = useState(0);
+
+  useEffect(() => {
+    if (activeProject) return;
+    const timer = window.setInterval(() => setCarouselIndex((index) => (index + 1) % projects.length), 3200);
+    return () => window.clearInterval(timer);
+  }, [activeProject]);
 
   return (
     <section id="projects" className="relative overflow-hidden border-t border-white/10 bg-background px-5 py-20 sm:px-8 md:px-12 md:py-28">
