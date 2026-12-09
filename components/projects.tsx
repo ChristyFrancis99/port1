@@ -66,12 +66,12 @@ export function Projects() {
         .projects-folder-hint { color:#85858f; font:10px/1.5 ui-monospace,monospace; letter-spacing:.16em; text-transform:uppercase; }
         @media (max-width: 480px) { .projects-folder { height:270px; } .projects-folder-back { top:58px; height:175px; } .projects-folder-file { height:166px; padding:13px 9px 10px; } .projects-folder-file:nth-of-type(2) { top:-4px; } .projects-folder-file:hover, .projects-folder-file:focus-visible { top:-20px; } .projects-file-title { font-size:9px; } .projects-file-preview { height:42px; } .projects-folder-front { height:72px; bottom:9px; } .projects-folder-tab { top:34px; } }
 
-        .project-carousel { position:relative; min-height:410px; overflow:hidden; perspective:1200px; isolation:isolate; }
-        .project-carousel-track { position:relative; height:365px; }
-        .project-carousel-card { position:absolute; top:10px; left:50%; width:min(31%, 330px); min-width:235px; height:325px; padding:0; border:1px solid rgba(255,255,255,.15); border-radius:18px; overflow:hidden; text-align:left; color:#f6f5f7; background:#1a1a20; box-shadow:0 25px 65px rgba(0,0,0,.3); transform-origin:center center; transition:transform 850ms cubic-bezier(.2,.75,.2,1), opacity 850ms, filter 850ms; cursor:pointer; }
+        .project-carousel { position:relative; width:100%; min-height:410px; overflow:hidden; perspective:1200px; isolation:isolate; }
+        .project-carousel-track { position:relative; width:100%; height:365px; }
+        .project-carousel-card { position:absolute; top:10px; left:50%; width:min(29vw, 330px); min-width:220px; height:325px; padding:0; border:1px solid rgba(255,255,255,.15); border-radius:18px; overflow:hidden; text-align:left; color:#f6f5f7; background:#1a1a20; box-shadow:0 25px 65px rgba(0,0,0,.3); transform-origin:center center; transition:transform 850ms cubic-bezier(.2,.75,.2,1), opacity 850ms, filter 850ms; cursor:pointer; }
         .project-carousel-card[data-position="center"] { transform:translateX(-50%) scale(1); opacity:1; z-index:5; filter:none; }
-        .project-carousel-card[data-position="left"] { transform:translateX(calc(-50% - 265px)) scale(.82) rotateY(12deg); opacity:.78; z-index:3; filter:saturate(.75); }
-        .project-carousel-card[data-position="right"] { transform:translateX(calc(-50% + 265px)) scale(.82) rotateY(-12deg); opacity:.78; z-index:3; filter:saturate(.75); }
+        .project-carousel-card[data-position="left"] { transform:translateX(calc(-50% - min(29vw, 330px) - 18px)) scale(.82) rotateY(12deg); opacity:.78; z-index:3; filter:saturate(.75); }
+        .project-carousel-card[data-position="right"] { transform:translateX(calc(-50% + min(29vw, 330px) + 18px)) scale(.82) rotateY(-12deg); opacity:.78; z-index:3; filter:saturate(.75); }
         .project-carousel-art { position:relative; display:flex; height:220px; align-items:center; justify-content:center; overflow:hidden; background:linear-gradient(135deg,#49375e,#171d3c 60%,#101015); }
         .project-carousel-card[data-art="1"] .project-carousel-art { background:linear-gradient(135deg,#633d72,#26213c 60%,#121219); }
         .project-carousel-card[data-art="2"] .project-carousel-art { background:linear-gradient(135deg,#146b70,#123747 60%,#10151c); }
@@ -93,8 +93,8 @@ export function Projects() {
           .project-carousel-track { height:320px; }
           .project-carousel-card { top:12px; width:min(62%, 290px); min-width:0; height:285px; }
           .project-carousel-art { height:185px; }
-          .project-carousel-card[data-position="left"] { transform:translateX(calc(-50% - 145px)) scale(.78) rotateY(10deg); opacity:.52; }
-          .project-carousel-card[data-position="right"] { transform:translateX(calc(-50% + 145px)) scale(.78) rotateY(-10deg); opacity:.52; }
+          .project-carousel-card[data-position="left"] { transform:translateX(calc(-50% - 42vw)) scale(.78) rotateY(10deg); opacity:.52; }
+          .project-carousel-card[data-position="right"] { transform:translateX(calc(-50% + 42vw)) scale(.78) rotateY(-10deg); opacity:.52; }
           .project-carousel-symbol { width:84px; height:105px; font-size:38px; }
           .project-carousel-copy { padding:14px 15px; }
           .project-carousel-copy h3 { font-size:16px; }
@@ -149,7 +149,7 @@ export function Projects() {
             <div className="flex items-center justify-between border-t border-white/10 px-5 py-3 font-mono text-[10px] tracking-wide text-muted-foreground sm:px-7"><span>PAGE {activeProject.number} OF 03</span><span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> PROJECT VIEW</span></div>
           </div>
         ) : (
-          <div className="rounded-2xl border border-white/10 bg-[#111116] px-3 py-6 sm:px-6 sm:py-8">
+          <div className="w-full px-0 py-6 sm:py-8">
             <div className="project-carousel" aria-label="Auto-rotating project carousel">
               <div className="project-carousel-track">
                 {projects.map((project, index) => {
